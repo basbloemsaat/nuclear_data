@@ -15,5 +15,5 @@ classifiers = [
 ]
 
 [tool.uv]
-sources.nubase_2020 = { workspace = true }
+sources.nubase-2020 = { workspace = true }
 workspace.members = [ "data_sources/*" ]

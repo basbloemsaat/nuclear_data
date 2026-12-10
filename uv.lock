@@ -17,7 +17,7 @@ source = { virtual = "data_sources/candidates" }
 [[package]]
 name = "nubase-2020"
 version = "0.1.0"
-source = { editable = "data_sources/nubase_2020" }
+source = { editable = "data_sources/nubase-2020" }
 
 [[package]]
 name = "nuclear-data-visualization"

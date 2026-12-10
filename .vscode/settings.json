@@ -6,5 +6,8 @@
         "markdown",
         "latex",
         "plaintext"
-    ]
+    ],
+    "chat.tools.terminal.autoApprove": {
+        "uv": true
+    }
 }
