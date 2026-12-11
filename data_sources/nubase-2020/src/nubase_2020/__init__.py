@@ -1,101 +1,95 @@
+"""NUBASE2020 data source: parses nubase_4.mas20.txt into the shared schema (ADR 0001-0003)."""
+
+import hashlib
 import json
 from pathlib import Path
 
-# Column ranges (1-based, inclusive) as documented in the header of nubase_4.mas20.txt.
-_COLUMNS = {
-    "mass_number": (1, 3),
-    "zzzi": (5, 8),
-    "element": (12, 16),
-    "state": (17, 17),
-    "mass_excess": (19, 31),
-    "mass_excess_unc": (32, 42),
-    "excitation_energy": (43, 54),
-    "excitation_energy_unc": (55, 65),
-    "excitation_origin": (66, 67),
-    "isomer_uncertain": (68, 68),
-    "isomer_inverted": (69, 69),
-    "half_life": (70, 78),
-    "half_life_unit": (79, 80),
-    "half_life_unc": (82, 88),
-    "spin_parity": (89, 102),
-    "ensdf_year": (103, 104),
-    "discovery_year": (115, 118),
-    "decay_modes": (120, 209),
-}
+from nuclear_data_schema import (
+    AbundancesFile,
+    DecayFile,
+    MassesFile,
+    SourceMeta,
+    SpinParityFile,
+    StatesFile,
+)
+
+from .parse import SOURCE_ID, ParsedLine, parse_line
+
+PACKAGE_DIR = Path(__file__).resolve().parent.parent.parent
+INPUT_PATH = PACKAGE_DIR / "src" / "nubase_4.mas20.txt"
+DIST_DIR = PACKAGE_DIR / "dist"
+
+SOURCE = SourceMeta(
+    id=SOURCE_ID,
+    kind="evaluation",
+    title="NUBASE2020",
+    citation=(
+        "F.G. Kondev, M. Wang, W.J. Huang, S. Naimi and G. Audi, "
+        '"The NUBASE2020 evaluation of nuclear physics properties", '
+        "Chinese Physics C 45, 030001 (2021)"
+    ),
+    license="CC BY 3.0",
+    license_url="https://creativecommons.org/licenses/by/3.0/",
+    upstream_url="https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt",
+    input_sha256="1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859",
+)
 
 
-def _slice(line: str, key: str) -> str:
-    start, end = _COLUMNS[key]
-    return line[start - 1 : end].strip()
+class InputMismatch(RuntimeError):
+    pass
 
 
-def _parse_float(raw: str) -> tuple[float | None, bool]:
-    """Parse a numeric field, returning (value, from_systematics)."""
-    if not raw:
-        return None, False
-    from_systematics = "#" in raw
-    cleaned = raw.replace("#", "").strip()
-    if not cleaned:
-        return None, from_systematics
-    try:
-        return float(cleaned), from_systematics
-    except ValueError:
-        return None, from_systematics
+def data_lines(path: Path = INPUT_PATH) -> list[tuple[int, str]]:
+    """(line number, text) for every data line, after checking the input's SHA-256."""
+    content = path.read_bytes()
+    digest = hashlib.sha256(content).hexdigest()
+    if digest != SOURCE.input_sha256:
+        raise InputMismatch(f"{path} has SHA-256 {digest}, expected {SOURCE.input_sha256}")
+    lines = content.decode("ascii").splitlines()
+    return [(n, line) for n, line in enumerate(lines, 1) if line.strip() and not line.startswith("#")]
 
 
-def _parse_line(line: str) -> dict[str, object]:
-    zzzi = _slice(line, "zzzi")
-    z = int(zzzi[:3])
-    isomer_index = int(zzzi[3]) if len(zzzi) > 3 and zzzi[3].isdigit() else 0
+def parse_all(path: Path = INPUT_PATH) -> list[ParsedLine]:
+    parsed = []
+    seen = set()
+    for n, line in data_lines(path):
+        try:
+            p = parse_line(line)
+        except ValueError as e:
+            raise ValueError(f"{path.name}:{n}: {e}") from e
+        key = (p.state.state.z, p.state.state.a, p.state.state.label)
+        if key in seen:
+            raise ValueError(f"{path.name}:{n}: duplicate state {key}")
+        seen.add(key)
+        parsed.append(p)
+    return parsed
 
-    mass_excess, mass_excess_systematic = _parse_float(_slice(line, "mass_excess"))
-    mass_excess_unc, _ = _parse_float(_slice(line, "mass_excess_unc"))
-    excitation_energy, excitation_systematic = _parse_float(
-        _slice(line, "excitation_energy")
-    )
-    excitation_energy_unc, _ = _parse_float(_slice(line, "excitation_energy_unc"))
-    discovery_year_raw = _slice(line, "discovery_year")
 
-    return {
-        "mass_number": int(_slice(line, "mass_number")),
-        "atomic_number": z,
-        "isomer_index": isomer_index,
-        "element": _slice(line, "element"),
-        "state": _slice(line, "state") or None,
-        "mass_excess_kev": mass_excess,
-        "mass_excess_from_systematics": mass_excess_systematic,
-        "mass_excess_unc_kev": mass_excess_unc,
-        "excitation_energy_kev": excitation_energy,
-        "excitation_energy_from_systematics": excitation_systematic,
-        "excitation_energy_unc_kev": excitation_energy_unc,
-        "half_life": _slice(line, "half_life") or None,
-        "half_life_unit": _slice(line, "half_life_unit") or None,
-        "half_life_unc": _slice(line, "half_life_unc") or None,
-        "spin_parity": _slice(line, "spin_parity") or None,
-        "discovery_year": int(discovery_year_raw) if discovery_year_raw.isdigit() else None,
-        "decay_modes": _slice(line, "decay_modes") or None,
+def build(out_dir: Path = DIST_DIR) -> list[Path]:
+    parsed = parse_all()
+    files = {
+        "states": StatesFile(source=SOURCE, records=[p.state for p in parsed]),
+        "masses": MassesFile(source=SOURCE, records=[p.masses for p in parsed]),
+        "decay": DecayFile(source=SOURCE, records=[p.decay for p in parsed]),
+        "spin_parity": SpinParityFile(
+            source=SOURCE, records=[p.spin_parity for p in parsed if p.spin_parity]
+        ),
+        "abundances": AbundancesFile(
+            source=SOURCE, records=[p.abundance for p in parsed if p.abundance]
+        ),
     }
-
-
-def create_data_source() -> Path:
-    # reads the nubase_4.mas20.txt file from src and create a json file in dist
-    src_dir = Path(__file__).resolve().parent.parent
-    src_path = src_dir / "nubase_4.mas20.txt"
-    dist_dir = src_dir.parent / "dist"
-    dist_dir.mkdir(parents=True, exist_ok=True)
-    output_path = dist_dir / "nubase_2020.json"
-
-    nuclides: list[dict[str, object]] = []
-    with open(src_path, encoding="utf-8") as f:
-        for line in f:
-            if not line.strip() or line.startswith("#"):
-                continue
-            nuclides.append(_parse_line(line))
-
-    output_path.write_text(json.dumps(nuclides, indent=2))
-    return output_path
+    target = out_dir / SOURCE_ID
+    target.mkdir(parents=True, exist_ok=True)
+    written = []
+    for family, model in files.items():
+        path = target / f"{family}.json"
+        data = model.model_dump(mode="json", exclude_defaults=True)
+        data["family"] = family  # keep the discriminator even though it is a default
+        path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
+        written.append(path)
+    return written
 
 
 def main() -> None:
-    output_path = create_data_source()
-    print(f"Wrote {output_path}")
+    for path in build():
+        print(f"Wrote {path} ({path.stat().st_size // 1024} KiB)")

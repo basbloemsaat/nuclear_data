@@ -15,10 +15,10 @@ Any state of a **nuclide** that an **evaluation** lists. Each has a **state kind
 _Avoid_: Level (alone; reserved for **level schemes**), entry, record
 
 **State kind**:
-One of ground state, **isomer**, **excited level**, resonance or isobaric analogue state (IAS). The parser derives it from the source's notation (in NUBASE: the ZZZi index and the state letter, where `p`, `q`, `r` and `x` can also mean an isomer).
+One of ground state, **isomer**, **excited level**, resonance or isobaric analogue state (IAS). The parser derives it from the source's notation. In NUBASE2020, following the paper, `m` to `x` are the 1st to 6th isomers and `i`, `j` are IAS, so NUBASE produces no excited levels or resonances (its ASCII header suggests `p`, `q`, `r` may be levels, but the data can't tell them apart).
 
 **Excited level**:
-A **nuclear state** that an **evaluation** lists as an excited level but not as an **isomer** (NUBASE `p`, `q`).
+A **nuclear state** that an **evaluation** lists as an excited level but not as an **isomer** (e.g. from ENSDF).
 _Avoid_: Level (alone; reserved for **level schemes**)
 
 **Isomer**:
@@ -74,7 +74,7 @@ A **data source** that collects measurements without evaluating them (e.g. EXFOR
 A value taken directly from an **evaluation**, together with its uncertainty, in the evaluators' notation.
 
 **Relation**:
-How an **evaluated value** relates to the true value: `=`, `<`, `>`, `≤`, `≥`, `~` (approximately) or `?` (present but not quantified, e.g. `B-n?`).
+How an **evaluated value** relates to the true value: `=`, `<`, `>`, `≤`, `≥`, `~` (approximately) or `?` (the quantity exists but no number is known, e.g. NUBASE `B-=?`: the decay is observed but its intensity is unknown). Not the same as a **decay mode** that is energetically allowed but not observed (NUBASE `B- ?`), which has no intensity at all.
 
 **Predicted value**:
 A value taken from a **model**. Always labelled as a model prediction.

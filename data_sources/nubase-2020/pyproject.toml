@@ -1,13 +1,13 @@
 [project]
 name = "nubase-2020"
 version = "0.1.0"
-description = "Add your description here"
+description = "NUBASE2020 data source: parses nubase_4.mas20.txt into the shared schema"
 readme = "README.md"
 authors = [
     { name = "Bas Bloemsaat", email = "bas@bloemsaat.org" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = ["nuclear-data-schema"]
 
 [project.scripts]
 nubase-2020 = "nubase_2020:main"

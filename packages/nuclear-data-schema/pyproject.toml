@@ -1,0 +1,17 @@
+[project]
+name = "nuclear-data-schema"
+version = "0.1.0"
+description = "Source-neutral schema and reference data shared by all data source packages"
+readme = "README.md"
+authors = [
+    { name = "Bas Bloemsaat", email = "bas@bloemsaat.org" }
+]
+requires-python = ">=3.13"
+dependencies = ["pydantic>=2.10"]
+
+[project.scripts]
+nuclear-data-schema = "nuclear_data_schema.export:main"
+
+[build-system]
+requires = ["uv_build>=0.9.28,<0.10.0"]
+build-backend = "uv_build"

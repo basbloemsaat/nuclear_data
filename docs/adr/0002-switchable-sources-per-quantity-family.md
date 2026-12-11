@@ -13,3 +13,4 @@ NUBASE2020 is the first of many data sources (other evaluations, models, compila
 - The NUBASE2020 package is built against the shared schema from the start, not a NUBASE-shaped one.
 - Derived values (e.g. binding energy per nucleon) are recomputed whenever the active source of their inputs changes, and carry that source's provenance.
 - Comparing sources (a cell colouring by difference between two sources) needs no further schema work.
+- Provenance is recorded once per file, not per value: every file holds one data source and one quantity family, and the frontend attaches the source to each value when it loads the file. This carries the same information at a fraction of the size.

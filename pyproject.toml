@@ -12,6 +12,13 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
 ]
 
+[dependency-groups]
+dev = [ "pytest>=8" ]
+
 [tool.uv]
 sources.nubase-2020 = { workspace = true }
-workspace.members = [ "data_sources/*" ]
+sources.nuclear-data-schema = { workspace = true }
+workspace.members = [ "data_sources/*", "packages/*" ]
+
+[tool.pytest.ini_options]
+testpaths = [ "data_sources/nubase-2020/tests" ]

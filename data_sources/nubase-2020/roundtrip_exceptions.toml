@@ -1,0 +1,165 @@
+# Reviewed exceptions to the NUBASE2020 round-trip test (ADR 0003).
+# Each entry is a source field that does not re-render exactly, with the reason.
+# The test fails on any unlisted mismatch and on any entry that no longer matches one.
+
+[[exception]]
+state = "18B"
+field = "half_life"
+source = "<26 ns"
+reason = "Source puts a space between the limit and its unit, unlike the other ~250 limits in this column (e.g. >400ns). Same value either way."
+
+[[exception]]
+state = "38Na"
+field = "half_life"
+source = "<400 ns"
+reason = "Source puts a space between the limit and its unit, unlike the other ~250 limits in this column (e.g. >400ns). Same value either way."
+
+[[exception]]
+state = "63Mn"
+field = "decay_modes"
+source = "B-n= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "68Kr"
+field = "decay_modes"
+source = "B+= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "86Nbn"
+field = "decay_modes"
+source = "B+= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "90Pd"
+field = "decay_modes_separator"
+source = ""
+reason = "Source omits the ';' between 'B+p ?' and '2p ?'. Both modes are parsed."
+
+[[exception]]
+state = "113Zr"
+field = "half_life"
+source = "15# ms >550 ns"
+reason = "Source puts a space between the limit and its unit, unlike the other ~250 limits in this column (e.g. >400ns). Same value either way."
+
+[[exception]]
+state = "113Rum"
+field = "decay_modes"
+source = "B-= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "113Rum"
+field = "decay_modes"
+source = "IT= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "114Im"
+field = "decay_modes"
+source = "B+= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "114Im"
+field = "decay_modes"
+source = "IT= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "115Rum"
+field = "decay_modes"
+source = "IT= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "115Rum"
+field = "decay_modes"
+source = "B-= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "128Pm"
+field = "decay_modes"
+source = "B+p= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "135In"
+field = "decay_modes"
+source = "B-n= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "159Lu"
+field = "decay_modes"
+source = "A= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "163Gdm"
+field = "decay_modes"
+source = "IT= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "169Rem"
+field = "decay_modes"
+source = "A= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "175Irm"
+field = "decay_modes"
+source = "B+= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "176Irm"
+field = "decay_modes"
+source = "B+= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "180Tam"
+field = "half_life"
+source = "stbl >45 Py"
+reason = "Source puts a space between the limit and its unit, unlike the other ~250 limits in this column (e.g. >400ns). Same value either way."
+
+[[exception]]
+state = "193Pb"
+field = "decay_modes"
+source = "B+= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "199Pbm"
+field = "decay_modes"
+source = "B+= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "210Tlm"
+field = "half_life"
+source = "1# m >3 us"
+reason = "Source puts a space between the limit and its unit, unlike the other ~250 limits in this column (e.g. >400ns). Same value either way."
+
+[[exception]]
+state = "235Np"
+field = "decay_modes_separator"
+source = ";;"
+reason = "Source has a doubled ';;' between 'EC=99.99740 13' and 'A=0.00260 13'. Both modes are parsed."
+
+[[exception]]
+state = "250Mdm"
+field = "decay_modes"
+source = "A= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "258Rfm"
+field = "decay_modes"
+source = "IT= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."

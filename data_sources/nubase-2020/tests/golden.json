@@ -1,0 +1,1345 @@
+{
+ "0-1-": [
+  {
+   "state": {
+    "z": 0,
+    "a": 1,
+    "label": ""
+   },
+   "kind": "ground",
+   "discovery_year": 1932,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 0,
+     "excitation_origin": null,
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": "06"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 0,
+    "a": 1,
+    "label": ""
+   },
+   "mass_excess_kev": {
+    "value": "8071.3181",
+    "unc": "0.0004",
+    "raw": "8071.3181 0.0004"
+   }
+  },
+  {
+   "state": {
+    "z": 0,
+    "a": 1,
+    "label": ""
+   },
+   "half_life": {
+    "kind": "value",
+    "value": {
+     "value": {
+      "value": "609.8",
+      "unc": "0.6",
+      "raw": "609.8 0.6"
+     },
+     "unit": "s"
+    },
+    "raw": "609.8 s 0.6"
+   },
+   "decay_modes": [
+    {
+     "mode": "B-",
+     "observed": true,
+     "intensity": {
+      "value": "100",
+      "raw": "=100"
+     },
+     "raw": "B-=100"
+    }
+   ]
+  },
+  {
+   "state": {
+    "z": 0,
+    "a": 1,
+    "label": ""
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "1/2",
+      "parity": "+"
+     }
+    ],
+    "measured": true,
+    "raw": "1/2+*"
+   }
+  },
+  null
+ ],
+ "1-1-": [
+  {
+   "state": {
+    "z": 1,
+    "a": 1,
+    "label": ""
+   },
+   "kind": "ground",
+   "discovery_year": 1920,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 0,
+     "excitation_origin": null,
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": "06"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 1,
+    "a": 1,
+    "label": ""
+   },
+   "mass_excess_kev": {
+    "value": "7288.971064",
+    "unc": "0.000013",
+    "raw": "7288.971064 0.000013"
+   }
+  },
+  {
+   "state": {
+    "z": 1,
+    "a": 1,
+    "label": ""
+   },
+   "half_life": {
+    "kind": "stbl",
+    "raw": "stbl"
+   }
+  },
+  {
+   "state": {
+    "z": 1,
+    "a": 1,
+    "label": ""
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "1/2",
+      "parity": "+"
+     }
+    ],
+    "measured": true,
+    "raw": "1/2+*"
+   }
+  },
+  {
+   "state": {
+    "z": 1,
+    "a": 1,
+    "label": ""
+   },
+   "isotopic_abundance": {
+    "value": "99.9855",
+    "unc": "0.0078",
+    "raw": "=99.9855 78"
+   }
+  }
+ ],
+ "5-11-i": [
+  {
+   "state": {
+    "z": 5,
+    "a": 11,
+    "label": "i"
+   },
+   "kind": "ias",
+   "discovery_year": 1963,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 8,
+     "excitation_origin": "RQ",
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": true,
+     "ensdf_year": "12"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 5,
+    "a": 11,
+    "label": "i"
+   },
+   "mass_excess_kev": {
+    "value": "21228",
+    "unc": "9",
+    "raw": "21228 9"
+   },
+   "excitation_energy_kev": {
+    "value": "12560",
+    "unc": "9",
+    "raw": "12560 9"
+   }
+  },
+  {
+   "state": {
+    "z": 5,
+    "a": 11,
+    "label": "i"
+   }
+  },
+  {
+   "state": {
+    "z": 5,
+    "a": 11,
+    "label": "i"
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "1/2",
+      "parity": "+"
+     },
+     {
+      "spin": "3/2",
+      "spin_tentative": true,
+      "parity": "+",
+      "parity_tentative": true
+     }
+    ],
+    "isospin": "3/2",
+    "raw": "1/2+,(3/2+)"
+   }
+  },
+  null
+ ],
+ "16-35-i": [
+  {
+   "state": {
+    "z": 16,
+    "a": 35,
+    "label": "i"
+   },
+   "kind": "ias",
+   "discovery_year": 1975,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 8,
+     "excitation_origin": "RQ",
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": true,
+     "ensdf_year": "11"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 16,
+    "a": 35,
+    "label": "i"
+   },
+   "mass_excess_kev": {
+    "value": "-19691",
+    "unc": "10",
+    "raw": "-19691 10"
+   },
+   "excitation_energy_kev": {
+    "value": "9155",
+    "unc": "10",
+    "raw": "9155 10"
+   }
+  },
+  {
+   "state": {
+    "z": 16,
+    "a": 35,
+    "label": "i"
+   }
+  },
+  {
+   "state": {
+    "z": 16,
+    "a": 35,
+    "label": "i"
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "1/2",
+      "spin_tentative": true,
+      "parity": "+"
+     },
+     {
+      "spin": "9/2",
+      "spin_tentative": true,
+      "parity": "+"
+     }
+    ],
+    "range": true,
+    "isospin": "5/2",
+    "raw": "(1/2:9/2)+"
+   }
+  },
+  null
+ ],
+ "29-76-m": [
+  {
+   "state": {
+    "z": 29,
+    "a": 76,
+    "label": "m"
+   },
+   "kind": "isomer",
+   "existence": "disproved",
+   "discovery_year": 1990,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 1,
+     "excitation_origin": "RN",
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": true,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": "95"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 29,
+    "a": 76,
+    "label": "m"
+   }
+  },
+  {
+   "state": {
+    "z": 29,
+    "a": 76,
+    "label": "m"
+   },
+   "half_life": {
+    "kind": "value",
+    "value": {
+     "value": {
+      "value": "1.27",
+      "unc": "0.30",
+      "raw": "1.27 0.30"
+     },
+     "unit": "s"
+    },
+    "raw": "1.27 s 0.30"
+   },
+   "decay_modes": [
+    {
+     "mode": "B-",
+     "observed": true,
+     "intensity": {
+      "value": "100",
+      "raw": "=100"
+     },
+     "raw": "B-=100"
+    }
+   ]
+  },
+  {
+   "state": {
+    "z": 29,
+    "a": 76,
+    "label": "m"
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "1",
+      "spin_tentative": true
+     },
+     {
+      "spin": "3",
+      "spin_tentative": true
+     }
+    ],
+    "raw": "(1,3)"
+   }
+  },
+  null
+ ],
+ "41-90-q": [
+  {
+   "state": {
+    "z": 41,
+    "a": 90,
+    "label": "q"
+   },
+   "kind": "isomer",
+   "discovery_year": 1967,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 4,
+     "excitation_origin": null,
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": "20"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 41,
+    "a": 90,
+    "label": "q"
+   },
+   "mass_excess_kev": {
+    "value": "-82280",
+    "unc": "3",
+    "raw": "-82280 3"
+   },
+   "excitation_energy_kev": {
+    "value": "382.01",
+    "unc": "0.25",
+    "raw": "382.01 0.25"
+   }
+  },
+  {
+   "state": {
+    "z": 41,
+    "a": 90,
+    "label": "q"
+   },
+   "half_life": {
+    "kind": "value",
+    "value": {
+     "value": {
+      "value": "6.19",
+      "unc": "0.08",
+      "raw": "6.19 0.08"
+     },
+     "unit": "ms"
+    },
+    "raw": "6.19 ms 0.08"
+   },
+   "decay_modes": [
+    {
+     "mode": "IT",
+     "observed": true,
+     "intensity": {
+      "value": "100",
+      "raw": "=100"
+     },
+     "daughters": [
+      {
+       "daughter": "gs",
+       "intensity": {
+        "value": "0",
+        "raw": "gs=0"
+       }
+      },
+      {
+       "daughter": "m",
+       "intensity": {
+        "value": "100",
+        "raw": "m=100"
+       }
+      }
+     ],
+     "raw": "IT=100[gs=0,m=100]"
+    }
+   ]
+  },
+  {
+   "state": {
+    "z": 41,
+    "a": 90,
+    "label": "q"
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "1",
+      "parity": "+"
+     }
+    ],
+    "raw": "1+"
+   }
+  },
+  null
+ ],
+ "46-90-": [
+  {
+   "state": {
+    "z": 46,
+    "a": 90,
+    "label": ""
+   },
+   "kind": "ground",
+   "discovery_year": 2016,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 0,
+     "excitation_origin": null,
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": "20"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 46,
+    "a": 90,
+    "label": ""
+   },
+   "mass_excess_kev": {
+    "value": "-39710",
+    "unc": "400",
+    "estimate": true,
+    "raw": "-39710# 400#"
+   }
+  },
+  {
+   "state": {
+    "z": 46,
+    "a": 90,
+    "label": ""
+   },
+   "half_life": {
+    "kind": "value",
+    "value": {
+     "value": {
+      "value": "10",
+      "estimate": true,
+      "raw": "10#"
+     },
+     "unit": "ms"
+    },
+    "limit": {
+     "value": {
+      "value": "400",
+      "relation": ">",
+      "raw": ">400ns"
+     },
+     "unit": "ns"
+    },
+    "raw": "10# ms >400ns"
+   },
+   "decay_modes": [
+    {
+     "mode": "B+",
+     "observed": false,
+     "raw": "B+ ?"
+    },
+    {
+     "mode": "B+p",
+     "observed": false,
+     "raw": "B+p ?"
+    },
+    {
+     "mode": "2p",
+     "observed": false,
+     "raw": "2p ?"
+    }
+   ]
+  },
+  {
+   "state": {
+    "z": 46,
+    "a": 90,
+    "label": ""
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "0",
+      "parity": "+"
+     }
+    ],
+    "raw": "0+"
+   }
+  },
+  null
+ ],
+ "59-129-m": [
+  {
+   "state": {
+    "z": 59,
+    "a": 129,
+    "label": "m"
+   },
+   "kind": "isomer",
+   "discovery_year": 1997,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 1,
+     "excitation_origin": null,
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": "14"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 59,
+    "a": 129,
+    "label": "m"
+   },
+   "mass_excess_kev": {
+    "value": "-69390",
+    "unc": "30",
+    "raw": "-69390 30"
+   },
+   "excitation_energy_kev": {
+    "value": "382.57",
+    "unc": "0.24",
+    "raw": "382.57 0.24"
+   }
+  },
+  {
+   "state": {
+    "z": 59,
+    "a": 129,
+    "label": "m"
+   },
+   "half_life": {
+    "kind": "value",
+    "value": {
+     "value": {
+      "value": "26",
+      "unc": "11",
+      "estimate": true,
+      "raw": "26# 11#"
+     },
+     "unit": "us"
+    },
+    "raw": "26# us 11#"
+   },
+   "decay_modes": [
+    {
+     "mode": "IT",
+     "observed": true,
+     "intensity": {
+      "value": "100",
+      "raw": "=100"
+     },
+     "raw": "IT=100"
+    }
+   ]
+  },
+  {
+   "state": {
+    "z": 59,
+    "a": 129,
+    "label": "m"
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "11/2",
+      "spin_tentative": true,
+      "parity": "-",
+      "parity_tentative": true
+     }
+    ],
+    "raw": "(11/2-)"
+   }
+  },
+  null
+ ],
+ "73-180-m": [
+  {
+   "state": {
+    "z": 73,
+    "a": 180,
+    "label": "m"
+   },
+   "kind": "isomer",
+   "discovery_year": 1940,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 1,
+     "excitation_origin": "RQ",
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": "15"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 73,
+    "a": 180,
+    "label": "m"
+   },
+   "mass_excess_kev": {
+    "value": "-48858.3",
+    "unc": "1.6",
+    "raw": "-48858.3 1.6"
+   },
+   "excitation_energy_kev": {
+    "value": "75.3",
+    "unc": "1.4",
+    "raw": "75.3 1.4"
+   }
+  },
+  {
+   "state": {
+    "z": 73,
+    "a": 180,
+    "label": "m"
+   },
+   "half_life": {
+    "kind": "stbl",
+    "limit": {
+     "value": {
+      "value": "45",
+      "relation": ">",
+      "raw": ">45 Py"
+     },
+     "unit": "Py"
+    },
+    "raw": "stbl >45 Py"
+   },
+   "decay_modes": [
+    {
+     "mode": "B-",
+     "observed": false,
+     "raw": "B- ?"
+    }
+   ]
+  },
+  {
+   "state": {
+    "z": 73,
+    "a": 180,
+    "label": "m"
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "9",
+      "parity": "-"
+     }
+    ],
+    "raw": "9-"
+   }
+  },
+  {
+   "state": {
+    "z": 73,
+    "a": 180,
+    "label": "m"
+   },
+   "isotopic_abundance": {
+    "value": "0.01201",
+    "unc": "0.00032",
+    "raw": "=0.01201 32"
+   }
+  }
+ ],
+ "82-182-": [
+  {
+   "state": {
+    "z": 82,
+    "a": 182,
+    "label": ""
+   },
+   "kind": "ground",
+   "discovery_year": 1986,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 0,
+     "excitation_origin": null,
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": "15"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 82,
+    "a": 182,
+    "label": ""
+   },
+   "mass_excess_kev": {
+    "value": "-6825",
+    "unc": "12",
+    "raw": "-6825 12"
+   }
+  },
+  {
+   "state": {
+    "z": 82,
+    "a": 182,
+    "label": ""
+   },
+   "half_life": {
+    "kind": "value",
+    "value": {
+     "value": {
+      "value": "55",
+      "unc": "5",
+      "raw": "55 5"
+     },
+     "unit": "ms"
+    },
+    "raw": "55 ms 5"
+   },
+   "decay_modes": [
+    {
+     "mode": "A",
+     "observed": true,
+     "intensity": {
+      "value": "100",
+      "relation": "~",
+      "raw": "~100"
+     },
+     "raw": "A~100"
+    },
+    {
+     "mode": "B+",
+     "observed": false,
+     "raw": "B+ ?"
+    }
+   ]
+  },
+  {
+   "state": {
+    "z": 82,
+    "a": 182,
+    "label": ""
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "0",
+      "parity": "+"
+     }
+    ],
+    "raw": "0+"
+   }
+  },
+  null
+ ],
+ "81-204-": [
+  {
+   "state": {
+    "z": 81,
+    "a": 204,
+    "label": ""
+   },
+   "kind": "ground",
+   "discovery_year": 1953,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 0,
+     "excitation_origin": null,
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": "10"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 81,
+    "a": 204,
+    "label": ""
+   },
+   "mass_excess_kev": {
+    "value": "-24346.1",
+    "unc": "1.2",
+    "raw": "-24346.1 1.2"
+   }
+  },
+  {
+   "state": {
+    "z": 81,
+    "a": 204,
+    "label": ""
+   },
+   "half_life": {
+    "kind": "value",
+    "value": {
+     "value": {
+      "value": "3.783",
+      "unc": "0.012",
+      "raw": "3.783 0.012"
+     },
+     "unit": "y"
+    },
+    "raw": "3.783 y 0.012"
+   },
+   "decay_modes": [
+    {
+     "mode": "B-",
+     "observed": true,
+     "intensity": {
+      "value": "97.08",
+      "unc": "0.07",
+      "raw": "=97.08 7"
+     },
+     "raw": "B-=97.08 7"
+    },
+    {
+     "mode": "EC+B+",
+     "observed": true,
+     "intensity": {
+      "value": "2.92",
+      "unc": "0.07",
+      "raw": "=2.92 7"
+     },
+     "raw": "EC+B+=2.92 7"
+    }
+   ]
+  },
+  {
+   "state": {
+    "z": 81,
+    "a": 204,
+    "label": ""
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "2",
+      "parity": "-"
+     }
+    ],
+    "measured": true,
+    "raw": "2-*"
+   }
+  },
+  null
+ ],
+ "90-232-": [
+  {
+   "state": {
+    "z": 90,
+    "a": 232,
+    "label": ""
+   },
+   "kind": "ground",
+   "discovery_year": 1898,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 0,
+     "excitation_origin": null,
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": "06"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 90,
+    "a": 232,
+    "label": ""
+   },
+   "mass_excess_kev": {
+    "value": "35446.7",
+    "unc": "1.4",
+    "raw": "35446.7 1.4"
+   }
+  },
+  {
+   "state": {
+    "z": 90,
+    "a": 232,
+    "label": ""
+   },
+   "half_life": {
+    "kind": "value",
+    "value": {
+     "value": {
+      "value": "14.0",
+      "unc": "0.1",
+      "raw": "14.0 0.1"
+     },
+     "unit": "Gy"
+    },
+    "raw": "14.0 Gy 0.1"
+   },
+   "decay_modes": [
+    {
+     "mode": "A",
+     "observed": true,
+     "intensity": {
+      "value": "100",
+      "raw": "=100"
+     },
+     "raw": "A=100"
+    },
+    {
+     "mode": "SF",
+     "observed": true,
+     "intensity": {
+      "value": "1.1e-9",
+      "unc": "4E-10",
+      "raw": "=1.1e-9 4"
+     },
+     "raw": "SF=1.1e-9 4"
+    },
+    {
+     "mode": "24Ne+26Ne",
+     "observed": true,
+     "intensity": {
+      "value": "2.78e-10",
+      "relation": "<",
+      "raw": "<2.78e-10"
+     },
+     "raw": "24Ne+26Ne<2.78e-10"
+    },
+    {
+     "mode": "2B-",
+     "observed": false,
+     "raw": "2B- ?"
+    }
+   ]
+  },
+  {
+   "state": {
+    "z": 90,
+    "a": 232,
+    "label": ""
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "0",
+      "parity": "+"
+     }
+    ],
+    "raw": "0+"
+   }
+  },
+  {
+   "state": {
+    "z": 90,
+    "a": 232,
+    "label": ""
+   },
+   "isotopic_abundance": {
+    "value": "99.98",
+    "unc": "0.02",
+    "raw": "=99.98 2"
+   }
+  }
+ ],
+ "92-234-": [
+  {
+   "state": {
+    "z": 92,
+    "a": 234,
+    "label": ""
+   },
+   "kind": "ground",
+   "discovery_year": 1912,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 0,
+     "excitation_origin": null,
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": "07"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 92,
+    "a": 234,
+    "label": ""
+   },
+   "mass_excess_kev": {
+    "value": "38145.0",
+    "unc": "1.1",
+    "raw": "38145.0 1.1"
+   }
+  },
+  {
+   "state": {
+    "z": 92,
+    "a": 234,
+    "label": ""
+   },
+   "half_life": {
+    "kind": "value",
+    "value": {
+     "value": {
+      "value": "245.5",
+      "unc": "0.6",
+      "raw": "245.5 0.6"
+     },
+     "unit": "ky"
+    },
+    "raw": "245.5 ky 0.6"
+   },
+   "decay_modes": [
+    {
+     "mode": "A",
+     "observed": true,
+     "intensity": {
+      "value": "100",
+      "raw": "=100"
+     },
+     "raw": "A=100"
+    },
+    {
+     "mode": "SF",
+     "observed": true,
+     "intensity": {
+      "value": "1.64e-9",
+      "unc": "2.2E-10",
+      "raw": "=1.64e-9 22"
+     },
+     "raw": "SF=1.64e-9 22"
+    },
+    {
+     "mode": "28Mg",
+     "observed": true,
+     "intensity": {
+      "value": "1.4e-11",
+      "unc": "3E-12",
+      "raw": "=1.4e-11 3"
+     },
+     "raw": "28Mg=1.4e-11 3"
+    },
+    {
+     "mode": "24Ne+26Ne",
+     "observed": true,
+     "intensity": {
+      "value": "9e-12",
+      "unc": "7E-12",
+      "raw": "=9e-12 7"
+     },
+     "raw": "24Ne+26Ne=9e-12 7"
+    }
+   ]
+  },
+  {
+   "state": {
+    "z": 92,
+    "a": 234,
+    "label": ""
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "0",
+      "parity": "+"
+     }
+    ],
+    "raw": "0+"
+   }
+  },
+  {
+   "state": {
+    "z": 92,
+    "a": 234,
+    "label": ""
+   },
+   "isotopic_abundance": {
+    "value": "0.0054",
+    "unc": "0.0005",
+    "raw": "=0.0054 5"
+   }
+  }
+ ],
+ "99-241-p": [
+  {
+   "state": {
+    "z": 99,
+    "a": 241,
+    "label": "p"
+   },
+   "kind": "isomer",
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 3,
+     "excitation_origin": null,
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": null
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 99,
+    "a": 241,
+    "label": "p"
+   },
+   "mass_excess_kev": {
+    "value": "64120",
+    "unc": "250",
+    "estimate": true,
+    "raw": "64120# 250#"
+   },
+   "excitation_energy_kev": {
+    "value": "230",
+    "unc": "100",
+    "estimate": true,
+    "raw": "230# 100#"
+   }
+  },
+  {
+   "state": {
+    "z": 99,
+    "a": 241,
+    "label": "p"
+   }
+  },
+  {
+   "state": {
+    "z": 99,
+    "a": 241,
+    "label": "p"
+   },
+   "spin_parity": {
+    "same_as_alpha_parent": true,
+    "raw": "am"
+   }
+  },
+  null
+ ],
+ "95-242-m": [
+  {
+   "state": {
+    "z": 95,
+    "a": 242,
+    "label": "m"
+   },
+   "kind": "isomer",
+   "discovery_year": 1950,
+   "extra": {
+    "nubase2020": {
+     "zzzi_index": 1,
+     "excitation_origin": null,
+     "isomer_ordering_uncertain": false,
+     "isomer_ordering_reversed": false,
+     "values_withheld": false,
+     "isospin_in_half_life_column": false,
+     "ensdf_year": "02"
+    }
+   }
+  },
+  {
+   "state": {
+    "z": 95,
+    "a": 242,
+    "label": "m"
+   },
+   "mass_excess_kev": {
+    "value": "55516.6",
+    "unc": "1.1",
+    "raw": "55516.6 1.1"
+   },
+   "excitation_energy_kev": {
+    "value": "48.60",
+    "unc": "0.05",
+    "raw": "48.60 0.05"
+   }
+  },
+  {
+   "state": {
+    "z": 95,
+    "a": 242,
+    "label": "m"
+   },
+   "half_life": {
+    "kind": "value",
+    "value": {
+     "value": {
+      "value": "141",
+      "unc": "2",
+      "raw": "141 2"
+     },
+     "unit": "y"
+    },
+    "raw": "141 y 2"
+   },
+   "decay_modes": [
+    {
+     "mode": "IT",
+     "observed": true,
+     "intensity": {
+      "value": "99.55",
+      "unc": "0.02",
+      "raw": "=99.55 2"
+     },
+     "raw": "IT=99.55 2"
+    },
+    {
+     "mode": "A",
+     "observed": true,
+     "intensity": {
+      "value": "0.45",
+      "unc": "0.02",
+      "raw": "=0.45 2"
+     },
+     "raw": "A=0.45 2"
+    },
+    {
+     "mode": "SF",
+     "observed": true,
+     "intensity": {
+      "value": "4.7e-9",
+      "relation": "<",
+      "raw": "<4.7e-9"
+     },
+     "raw": "SF<4.7e-9"
+    }
+   ]
+  },
+  {
+   "state": {
+    "z": 95,
+    "a": 242,
+    "label": "m"
+   },
+   "spin_parity": {
+    "options": [
+     {
+      "spin": "5",
+      "parity": "-"
+     }
+    ],
+    "raw": "5-"
+   }
+  },
+  null
+ ]
+}
