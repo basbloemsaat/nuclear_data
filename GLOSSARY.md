@@ -11,8 +11,15 @@ A nuclear species identified by its proton number Z and neutron number N. Shown 
 _Avoid_: Isotope (as a noun for a single species), nucleus
 
 **Nuclear state**:
-A ground state or an **isomer** of a **nuclide**. Every **nuclide** has one or more.
-_Avoid_: Level (reserved for **level schemes**), entry, record
+Any state of a **nuclide** that an **evaluation** lists. Each has a **state kind**. Every **nuclide** has at least a ground state. The **Segrè chart** and **decay chains** use only ground states and **isomers**. The other kinds are kept for lookups and later views.
+_Avoid_: Level (alone; reserved for **level schemes**), entry, record
+
+**State kind**:
+One of ground state, **isomer**, **excited level**, resonance or isobaric analogue state (IAS). The parser derives it from the source's notation (in NUBASE: the ZZZi index and the state letter, where `p`, `q`, `r` and `x` can also mean an isomer).
+
+**Excited level**:
+A **nuclear state** that an **evaluation** lists as an excited level but not as an **isomer** (NUBASE `p`, `q`).
+_Avoid_: Level (alone; reserved for **level schemes**)
 
 **Isomer**:
 A long-lived excited **nuclear state**, marked m, n, … after the mass number (e.g. ²⁴²ᵐAm).
@@ -38,6 +45,10 @@ The excited levels of a nucleus and the γ transitions between them, as reached 
 The property of a **nuclide** that determines the colour of its square on the **Segrè chart** (e.g. primary **decay mode**, half-life, discovery year). Exactly one is active at a time.
 _Avoid_: Colour scheme, colour (alone; reserved for **colour charge**)
 
+**Detail level**:
+One of the fixed amounts of information the **Segrè chart** shows in each cell, chosen by zoom: Overview (colour only), Symbol (adds element symbol and A), Summary (adds half-life or stable/abundance, and **primary decay mode**), Full (adds mass excess, spin and parity, and the isomer list). A value that doesn't fit falls back to a lower detail level and is never rounded.
+_Avoid_: Zoom level (that's the viewport scale, not what is shown)
+
 **Overlay**:
 A reference drawn over the **Segrè chart** that is not a property of a single **nuclide**: magic numbers, the line of stability, drip lines.
 
@@ -62,6 +73,9 @@ A **data source** that collects measurements without evaluating them (e.g. EXFOR
 **Evaluated value**:
 A value taken directly from an **evaluation**, together with its uncertainty, in the evaluators' notation.
 
+**Relation**:
+How an **evaluated value** relates to the true value: `=`, `<`, `>`, `≤`, `≥`, `~` (approximately) or `?` (present but not quantified, e.g. `B-n?`).
+
 **Predicted value**:
 A value taken from a **model**. Always labelled as a model prediction.
 
@@ -77,6 +91,9 @@ A named choice of **active source** for every **quantity family** at once (e.g. 
 **Systematic estimate**:
 An **evaluated value** that the evaluators estimated from trends rather than measured (marked `#` in NUBASE). Always visibly marked as an estimate.
 _Avoid_: Extrapolation, guess
+
+**Reference data**:
+Fixed facts that aren't evaluated quantities and can't be switched, such as element symbols and element names (by language). It lives in the schema package, is cited, and is not a **data source**.
 
 **Derived value**:
 A value computed reproducibly from values of the **active sources** (e.g. N = A − Z, a Q-value, binding energy per nucleon) and labelled as derived wherever it is shown.
