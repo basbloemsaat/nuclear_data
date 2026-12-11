@@ -5,10 +5,7 @@
 
 # Dist
 node_modules
-# dist/
-
-# Profile
-.rspack-profile-*/
+data_sources/*/dist/
 
 # IDE
 .vscode/*
