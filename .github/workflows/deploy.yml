@@ -1,0 +1,76 @@
+# ADR 0007: rebuild the data, test it, generate types, build the site, deploy to GitHub Pages.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+
+      - name: Python tests (round-trip, golden sample, notation)
+        run: uv run --locked pytest
+
+      - name: Build data (checks input SHA-256 first)
+        run: |
+          uv run --locked nuclear-data-schema
+          uv run --locked nubase-2020
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install, prepare data and generate types
+        working-directory: app
+        run: |
+          npm ci
+          npm run data
+
+      - name: Check and test frontend
+        working-directory: app
+        run: |
+          npm run check
+          npm test
+
+      - name: Build site
+        working-directory: app
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: app/build
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

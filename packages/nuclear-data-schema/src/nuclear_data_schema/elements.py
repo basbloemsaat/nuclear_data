@@ -141,6 +141,13 @@ class Element(BaseModel):
     names: dict[str, str]  # language code -> name
 
 
+class ElementsFile(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    citation: str
+    elements: list[Element]
+
+
 ELEMENTS: dict[int, Element] = {}
 for _line in _DATA.splitlines():
     _z, _symbol, _name = _line.split()

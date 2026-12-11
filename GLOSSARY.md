@@ -80,7 +80,7 @@ How an **evaluated value** relates to the true value: `=`, `<`, `>`, `≤`, `≥
 A value taken from a **model**. Always labelled as a model prediction.
 
 **Quantity family**:
-A group of related quantities that always come from the same **data source**: masses; half-lives and **decay modes**; spin and parity; **isotopic abundances**; levels.
+A group of related quantities that always come from the same **data source**: nuclear states (which states exist, their **state kind**, existence and discovery year); masses (including excitation energies); half-lives and **decay modes**; spin and parity; **isotopic abundances**; levels.
 
 **Active source**:
 The **data source** currently selected for one **quantity family**. A missing value in the active source is shown as missing, never filled in from another **data source**.

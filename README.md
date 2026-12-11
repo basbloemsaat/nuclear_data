@@ -8,6 +8,16 @@ Interactive, source-faithful visualizations of evaluated nuclear data, aimed at 
 - **Frontend**: SvelteKit (`adapter-static`) + TypeScript. Canvas for the Segrè chart, DOM/SVG for panels. Types are generated from the JSON Schema.
 - **Hosting**: GitHub Pages, built and deployed by GitHub Actions.
 
+## Running it
+
+```sh
+uv run pytest                                      # parser, round-trip and golden tests
+uv run nuclear-data-schema && uv run nubase-2020   # build the data
+cd app && npm install && npm run data && npm run dev
+```
+
+See [app/README.md](app/README.md) for the frontend. CI (`.github/workflows/deploy.yml`) runs all of this and deploys `main` to GitHub Pages.
+
 ## v1 scope
 
 - Segrè chart with pan and zoom, fixed detail levels, and cell colourings for primary decay mode and half-life (colour-blind safe, systematic estimates hatched, missing values grey).
