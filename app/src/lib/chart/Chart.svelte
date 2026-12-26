@@ -5,6 +5,7 @@
 	import type { Colouring, Viewport } from '../url';
 	import { cellStyle, textColour } from './colourings';
 	import { cellLines, detailLevel, isomerCount } from './detail';
+	import { createHatch } from './hatch';
 
 	interface Props {
 		nuclides: Nuclide[];
@@ -52,24 +53,6 @@
 	}
 
 	let hatch: CanvasPattern | null = null;
-	function hatchPattern(ctx: CanvasRenderingContext2D, dpr: number): CanvasPattern | null {
-		if (hatch) return hatch;
-		const size = Math.round(7 * dpr);
-		const c = document.createElement('canvas');
-		c.width = c.height = size;
-		const g = c.getContext('2d')!;
-		g.strokeStyle = 'rgba(0,0,0,0.55)';
-		g.lineWidth = Math.max(1, dpr);
-		g.beginPath();
-		for (const o of [-size, 0, size]) {
-			g.moveTo(o, size);
-			g.lineTo(o + size, 0);
-		}
-		g.stroke();
-		hatch = ctx.createPattern(c, 'repeat');
-		return hatch;
-	}
-
 	function draw() {
 		if (!canvas || !view) return;
 		const dpr = window.devicePixelRatio || 1;
@@ -87,7 +70,7 @@
 		const gap = v.cell >= 8 ? 1 : 0;
 		const [n0, z1] = toChart(v, 0, 0);
 		const [n1, z0] = toChart(v, width, height);
-		const pattern = hatchPattern(ctx, dpr);
+		const pattern = (hatch ??= createHatch(ctx, dpr));
 
 		for (const nuc of nuclides) {
 			if (nuc.n < n0 - 1 || nuc.n > n1 + 1 || nuc.z < z0 - 1 || nuc.z > z1 + 1) continue;

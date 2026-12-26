@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseViewState, presetsFor, serializeViewState } from './url';
+import { hasViewState, parseViewState, presetsFor, serializeViewState } from './url';
 
 const presets = presetsFor(['nubase2020', 'nubase2016']);
 
@@ -22,5 +22,12 @@ describe('view state in the URL', () => {
 	it('falls back to defaults on bad input', () => {
 		const state = parseViewState(new URLSearchParams('c=bogus&s=242Am&v=1,2'), presets, presets[0]);
 		expect(state).toEqual({ sources: presets[0].sources, colouring: 'decay', selected: null, viewport: null });
+	});
+
+	it('recognises links to the chart from when it was at the site root', () => {
+		expect(hasViewState(new URLSearchParams('src=nubase2020&c=decay'))).toBe(true);
+		expect(hasViewState(new URLSearchParams('s=95-242-m'))).toBe(true);
+		expect(hasViewState(new URLSearchParams(''))).toBe(false);
+		expect(hasViewState(new URLSearchParams('utm_source=x'))).toBe(false);
 	});
 });

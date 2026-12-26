@@ -14,6 +14,7 @@
 		--input-bg: #ffffff;
 		--code-bg: #eef0f2;
 		--link: #0b5cad;
+		--serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', Georgia, serif;
 		color-scheme: light dark;
 	}
 	@media (prefers-color-scheme: dark) {

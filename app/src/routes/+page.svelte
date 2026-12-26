@@ -1,308 +1,211 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import Chart from '#lib/chart/Chart.svelte';
-	import DetailPanel from '#lib/components/DetailPanel.svelte';
-	import Legend from '#lib/components/Legend.svelte';
-	import Search from '#lib/components/Search.svelte';
-	import SourcesPanel from '#lib/components/SourcesPanel.svelte';
-	import { halfLifeSeconds } from '#lib/derive.ts';
-	import { loadDataset, loadElements, loadSources, type Dataset } from '#lib/data/load.ts';
-	import type { ActiveSources, Nuclide, SourceInfo, StateKey } from '#lib/data/types.ts';
-	import type { ElementsFile } from '#lib/generated/schema.ts';
-	import type { SearchQuery } from '#lib/search.ts';
-	import { lang, strings } from '#lib/strings.ts';
-	import {
-		COLOURINGS,
-		parseViewState,
-		presetsFor,
-		serializeViewState,
-		type Colouring,
-		type Preset,
-		type Viewport
-	} from '#lib/url.ts';
+	import ChartFigure from '#lib/chart/ChartFigure.svelte';
+	import { cellStyle, legendEntries } from '#lib/chart/colourings.ts';
+	import { loadDataset, loadElements } from '#lib/data/load.ts';
+	import type { Nuclide } from '#lib/data/types.ts';
+	import { strings } from '#lib/strings.ts';
+	import { availablePresets, hasViewState } from '#lib/url.ts';
 
-	let available = $state<SourceInfo[]>([]);
-	let elements = $state<ElementsFile | null>(null);
-	let presets = $state<Preset[]>([]);
-	let dataset = $state<Dataset | null>(null);
-	let error = $state<string | null>(null);
+	let { data } = $props();
 
-	let sources = $state<ActiveSources | null>(null);
-	let colouring = $state<Colouring>('decay');
-	let selected = $state<StateKey | null>(null);
-	let viewport = $state<Viewport | null>(null);
-	let sourcesOpen = $state(false);
+	const preset = $derived(availablePresets(data.sources)[0]);
+	const used = $derived(data.sources.filter((s) => Object.values(preset.sources).includes(s.id)));
+
+	let nuclides = $state.raw<Nuclide[]>([]);
+	let failed = $state(false);
+
+	/** Only what the figure shows; the chart page has the full legend. */
+	const legend = $derived.by(() => {
+		const styles = nuclides.map((n) => cellStyle(n, 'decay'));
+		return legendEntries('decay').filter((e) =>
+			styles.some((s) => (e.hatched ? s.hatched : s.fill === e.fill))
+		);
+	});
 
 	onMount(async () => {
+		if (hasViewState(page.url.searchParams)) {
+			await goto(resolve('/chart') + page.url.search, { replace: true });
+			return;
+		}
 		try {
-			[available, elements] = await Promise.all([loadSources(), loadElements()]);
-			presets = presetsFor(available.filter((s) => s.families.length >= 5).map((s) => s.id));
-			const state = parseViewState(page.url.searchParams, presets, presets[0]);
-			sources = state.sources;
-			colouring = state.colouring;
-			selected = state.selected;
-			viewport = state.viewport;
-		} catch (e) {
-			error = String(e);
+			// The chart page uses the same files, so they are already cached when it opens.
+			const dataset = await loadDataset(preset.sources, data.sources, await loadElements());
+			nuclides = [...dataset.nuclides.values()];
+		} catch {
+			failed = true; // The text and the link to the chart still work.
 		}
 	});
-
-	// Load the active sources' files whenever the choice changes. Nothing is ever
-	// filled in from another source (ADR 0002).
-	$effect(() => {
-		if (!sources || !elements) return;
-		const active = $state.snapshot(sources) as ActiveSources;
-		loadDataset(active, available, elements).then(
-			(d) => (dataset = d),
-			(e) => (error = String(e))
-		);
-	});
-
-	// Keep the URL in step with the view (ADR 0006). Viewport changes are debounced.
-	let urlTimer: ReturnType<typeof setTimeout> | undefined;
-	$effect(() => {
-		if (!sources || presets.length === 0) return;
-		const params = serializeViewState(
-			{ sources: $state.snapshot(sources) as ActiveSources, colouring, selected, viewport: $state.snapshot(viewport) },
-			presets
-		);
-		clearTimeout(urlTimer);
-		urlTimer = setTimeout(() => {
-			const url = new URL(page.url.href);
-			url.search = params.toString();
-			if (url.search !== page.url.search) goto(url, { shallow: true, replace: true, state: {} });
-		}, 300);
-	});
-
-	const nuclides = $derived(dataset ? [...dataset.nuclides.values()] : []);
-	const selectedState = $derived(selected && dataset ? dataset.states.get(selected) : undefined);
-	const selectedNuclide = $derived(
-		selectedState && dataset ? dataset.nuclides.get(`${selectedState.ref.z}-${selectedState.ref.a}`) : undefined
-	);
-
-	function selectNuclide(n: Nuclide) {
-		selected = n.states[0].key;
-	}
-
-	/** Search lands on the matching state, or for Z/N/A alone on the longest-lived nuclide. */
-	function search(q: SearchQuery): boolean {
-		if (!dataset) return false;
-		let target: StateKey | undefined;
-		if (q.z !== undefined && q.a !== undefined) {
-			const key = `${q.z}-${q.a}-${q.label ?? ''}` as StateKey;
-			if (dataset.states.has(key)) target = key;
-		} else {
-			const candidates = nuclides.filter(
-				(n) => (q.z === undefined || n.z === q.z) && (q.n === undefined || n.n === q.n) && (q.a === undefined || n.a === q.a)
-			);
-			const lifetime = (n: Nuclide) => {
-				const h = n.states[0].decay?.half_life;
-				return h?.kind === 'stbl' ? Infinity : (halfLifeSeconds(h)?.value ?? -Infinity);
-			};
-			candidates.sort((x, y) => lifetime(y) - lifetime(x));
-			target = candidates[0]?.states[0].key;
-		}
-		if (!target) return false;
-		selected = target;
-		const s = dataset.states.get(target)!;
-		viewport = { n: s.ref.a - s.ref.z, z: s.ref.z, cell: Math.max(viewport?.cell ?? 0, 60) };
-		return true;
-	}
 </script>
 
 <svelte:head>
-	<title>{selectedNuclide ? `${selectedNuclide.a}${selectedNuclide.element.symbol} · ` : ''}{strings.appTitle}</title>
+	<title>{strings.appTitle}</title>
 </svelte:head>
 
-<div class="app" class:with-panel={!!selectedNuclide}>
+<div class="page">
 	<header>
 		<h1>{strings.appTitle}</h1>
-		{#if elements}<Search elements={elements.elements} {lang} onsearch={search} />{/if}
-		<label class="colouring">
-			{strings.colouring}
-			<select bind:value={colouring}>
-				{#each COLOURINGS as c (c)}<option value={c}>{strings.colourings[c]}</option>{/each}
-			</select>
-		</label>
-		<button class="sources-button" onclick={() => (sourcesOpen = !sourcesOpen)} aria-expanded={sourcesOpen}>
-			{strings.sources}
-		</button>
+		<p class="subtitle">{strings.home.subtitle}</p>
 	</header>
 
 	<main>
-		{#if error}
-			<p class="status error">{strings.chart.loadError}: {error}</p>
-		{:else if !dataset}
-			<p class="status">{strings.chart.loading}</p>
-		{:else}
-			<Chart
-				{nuclides}
-				{colouring}
-				selected={selectedState ? { z: selectedState.ref.z, a: selectedState.ref.a } : null}
-				{viewport}
-				onviewport={(v) => (viewport = v)}
-				onselect={selectNuclide}
-			/>
-			<div class="legend"><Legend {colouring} /></div>
-		{/if}
+		<p class="abstract">{strings.home.abstract}</p>
+
+		<section>
+			<h2><a href={resolve('/chart')}>{strings.chartTitle}</a></h2>
+			<p>
+				{strings.home.chartDescription}
+				<a class="open" href={resolve('/chart')}>{strings.home.openChart}&nbsp;→</a>
+			</p>
+
+			{#if !failed}
+				<figure>
+					<!-- The heading and text link already lead here; keep this one out of the tab order. -->
+					<a class="plate" href={resolve('/chart')} tabindex="-1"><ChartFigure {nuclides} /></a>
+					<figcaption>
+						<b>{strings.home.figureLabel}</b>
+						{strings.home.figureCaption}
+						{strings.home.figureData}
+						{used.map((s) => s.title).join(', ')}.
+						<ul>
+							{#each legend as e (e.label)}
+								<li>
+									<span class="swatch" class:hatched={e.hatched} style:background-color={e.fill}></span>
+									{e.label}
+								</li>
+							{/each}
+						</ul>
+					</figcaption>
+				</figure>
+			{/if}
+		</section>
 	</main>
 
-	{#if selectedNuclide && dataset}
-		<div class="detail">
-			<DetailPanel
-				nuclide={selectedNuclide}
-				{dataset}
-				{selected}
-				{lang}
-				onselect={(k) => (selected = k)}
-				onclose={() => (selected = null)}
-			/>
-		</div>
-	{/if}
-
-	{#if sourcesOpen && sources && elements}
-		<div class="sources-dialog" role="dialog" aria-label={strings.sourcesTitle}>
-			<button class="close" onclick={() => (sourcesOpen = false)} aria-label={strings.panel.close}>×</button>
-			<SourcesPanel {available} active={sources} {presets} {elements} onchange={(s) => (sources = s)} />
-		</div>
-	{/if}
-
 	<footer>
-		{#if dataset}
-			{#each [...new Set(Object.values(dataset.sources) as SourceInfo[])] as s (s.id)}
-				<span>{s.title} — <a href={s.license_url} rel="license noopener" target="_blank">{s.license}</a></span>
-			{/each}
-			<button class="linklike" onclick={() => (sourcesOpen = true)}>{strings.sources}</button>
-		{/if}
+		<h2>{strings.home.references}</h2>
+		{#each used as s (s.id)}
+			<p>
+				{s.citation}.
+				<a href={s.upstream_url} rel="noopener" target="_blank">{s.title}</a>,
+				<a href={s.license_url} rel="license noopener" target="_blank">{s.license}</a>.
+			</p>
+		{/each}
+		<p>{strings.codeLicense}</p>
 	</footer>
 </div>
 
 <style>
-	.app {
-		display: grid;
-		grid-template-columns: 1fr;
-		grid-template-rows: auto 1fr auto;
-		grid-template-areas: 'header' 'main' 'footer';
-		height: 100dvh;
-	}
-	.app.with-panel {
-		grid-template-columns: 1fr minmax(20rem, 26rem);
-		grid-template-areas: 'header header' 'main detail' 'footer footer';
+	.page {
+		max-width: 46rem;
+		margin: 0 auto;
+		padding: clamp(2.5rem, 8vh, 5.5rem) 1.5rem 3rem;
+		font-family: var(--serif);
+		font-size: 1.0625rem;
+		line-height: 1.6;
 	}
 	header {
-		grid-area: header;
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		padding: 0.5rem 1rem;
-		border-bottom: 1px solid var(--border);
-		flex-wrap: wrap;
+		text-align: center;
 	}
 	h1 {
-		font-size: 1.1rem;
 		margin: 0;
+		font-size: clamp(2.4rem, 7vw, 3.4rem);
+		font-weight: 400;
+		line-height: 1.1;
+		letter-spacing: -0.01em;
 	}
-	.colouring {
-		font-size: 0.85rem;
-		display: flex;
-		gap: 0.4rem;
-		align-items: center;
-	}
-	select,
-	button {
-		font: inherit;
-	}
-	.sources-button {
-		margin-left: auto;
-	}
-	main {
-		grid-area: main;
-		position: relative;
-		min-height: 0;
-	}
-	.legend {
-		position: absolute;
-		/* Top left: the empty corner of the chart (heavy neutron-poor nuclides don't exist). */
-		left: 0.75rem;
-		top: 0.75rem;
-		max-width: min(36rem, calc(100% - 1.5rem));
-		padding: 0.5rem 0.75rem;
-		background: color-mix(in srgb, var(--panel-bg) 97%, transparent);
-		border: 1px solid var(--border);
-		border-radius: 6px;
-	}
-	.detail {
-		grid-area: detail;
-		min-height: 0;
-		border-left: 1px solid var(--border);
-	}
-	.status {
-		padding: 2rem;
+	.subtitle {
+		margin: 0.7rem 0 0;
+		font-size: 1.2rem;
+		font-style: italic;
 		color: var(--muted);
+		text-wrap: balance;
 	}
-	.error {
-		color: #d55e00;
+	.abstract {
+		max-width: 36rem;
+		margin: 2.25rem auto 3rem;
+		text-wrap: pretty;
 	}
-	.sources-dialog {
-		position: fixed;
-		top: 3.5rem;
-		right: 1rem;
-		width: min(30rem, calc(100vw - 2rem));
-		max-height: calc(100dvh - 6rem);
-		overflow-y: auto;
-		padding: 0.5rem 1rem 1rem;
-		background: var(--panel-bg);
-		border: 1px solid var(--border);
-		border-radius: 8px;
-		box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-		z-index: 10;
+	h2 {
+		margin: 0 0 0.3rem;
+		font-size: 1.5rem;
+		font-weight: 400;
 	}
-	.close {
-		float: right;
-		font-size: 1.4rem;
-		border: none;
-		background: none;
-		cursor: pointer;
-		color: inherit;
-	}
-	footer {
-		grid-area: footer;
-		display: flex;
-		gap: 1rem;
-		flex-wrap: wrap;
-		padding: 0.3rem 1rem;
-		font-size: 0.75rem;
-		color: var(--muted);
+	section {
+		padding-top: 1.75rem;
 		border-top: 1px solid var(--border);
 	}
-	footer a,
-	.linklike {
+	section p {
+		margin: 0;
+	}
+	a {
 		color: var(--link);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
 	}
-	.linklike {
-		border: none;
-		background: none;
-		padding: 0;
-		cursor: pointer;
+	h2 a {
+		color: inherit;
+		text-decoration: none;
+	}
+	h2 a:hover {
 		text-decoration: underline;
-		font-size: inherit;
 	}
-
-	/* Tablets in portrait and phones: the detail panel becomes a bottom sheet. */
-	@media (max-width: 52rem) {
-		.app.with-panel {
-			grid-template-columns: 1fr;
-			grid-template-rows: auto 1fr minmax(0, 45dvh) auto;
-			grid-template-areas: 'header' 'main' 'detail' 'footer';
-		}
-		.detail {
-			border-left: none;
-			border-top: 1px solid var(--border);
-		}
-		.legend {
-			font-size: 0.9em;
-		}
+	a:focus-visible {
+		outline: 2px solid var(--link);
+		outline-offset: 3px;
+	}
+	.open {
+		white-space: nowrap;
+	}
+	figure {
+		margin: 1.75rem 0 0;
+	}
+	.plate {
+		display: block;
+		color: var(--fg);
+	}
+	figcaption {
+		margin-top: 0.9rem;
+		font-size: 0.9rem;
+		line-height: 1.5;
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.15rem 1rem;
+		margin: 0.6rem 0 0;
+		padding: 0;
+		list-style: none;
+		color: var(--muted);
+	}
+	li {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+	.swatch {
+		flex: none;
+		width: 0.7rem;
+		height: 0.7rem;
+		border: 1px solid #888;
+	}
+	.hatched {
+		background-image: repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.55) 0 1px, transparent 1px 4px);
+	}
+	footer {
+		margin-top: 3rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--border);
+		font-size: 0.875rem;
+		color: var(--muted);
+	}
+	footer h2 {
+		font-size: 1rem;
+		color: var(--fg);
+	}
+	footer p {
+		margin: 0 0 0.4rem;
 	}
 </style>

@@ -14,6 +14,7 @@ npm run check    # svelte-check
 npm test         # vitest
 ```
 
+- `src/routes/+page.svelte` is the front page and `src/routes/chart/` the Segrè chart. The front page forwards old chart links (`/?src=…`) to `/chart`.
 - `src/lib/derive.ts` is the only place that computes derived values (ADR 0005).
 - `src/lib/format.ts` renders structured values in compact notation and never parses evaluator notation.
 - `src/lib/url.ts` holds the view state that goes in the URL (ADR 0006).

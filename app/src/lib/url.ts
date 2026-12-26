@@ -1,6 +1,6 @@
 // The URL fully describes the view (ADR 0006): active sources, cell colouring,
 // selected nuclear state and chart viewport. Open panels are left out.
-import type { ActiveSources, Family, StateKey } from './data/types';
+import type { ActiveSources, Family, SourceInfo, StateKey } from './data/types';
 import { FAMILIES } from './data/types';
 
 export const COLOURINGS = ['decay', 'halflife'] as const;
@@ -27,6 +27,19 @@ export interface Preset {
 export function presetsFor(sourceIds: string[]): Preset[] {
 	// One preset per source that covers every family; more are added as sources arrive.
 	return sourceIds.map((id) => ({ id, sources: Object.fromEntries(FAMILIES.map((f) => [f, id])) as ActiveSources }));
+}
+
+/** Presets for the sources that cover every family. The first one is the default. */
+export function availablePresets(available: SourceInfo[]): Preset[] {
+	return presetsFor(available.filter((s) => FAMILIES.every((f) => s.families.includes(f))).map((s) => s.id));
+}
+
+/**
+ * Whether a query string describes a chart view. The chart used to live at the site
+ * root, so shared links to it still arrive there and are sent on (ADR 0006).
+ */
+export function hasViewState(params: Pick<URLSearchParams, 'has'>): boolean {
+	return ['src', 'c', 's', 'v'].some((p) => params.has(p));
 }
 
 export function matchingPreset(sources: ActiveSources, presets: Preset[]): Preset | undefined {

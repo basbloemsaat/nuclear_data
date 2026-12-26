@@ -1,6 +1,23 @@
 // Every user-facing string, in one place so translations can be added later (round 3, Q9).
 export const strings = {
 	appTitle: 'Nuclear data',
+	home: {
+		subtitle: 'Interactive visualizations of evaluated nuclear data',
+		abstract:
+			'Explore the known nuclides, from an overview of the whole chart down to the half-life, decay modes, mass and spin of a single nuclear state. Values come from a published evaluation and are shown with their uncertainties. Systematic estimates and derived values are marked as such, and missing values are left missing.',
+		chartDescription:
+			'Pan and zoom through the nuclides, colour them by primary decay mode or half-life, and select one to see all of its nuclear states.',
+		openChart: 'Open the chart',
+		figureLabel: 'Figure 1.',
+		figureCaption:
+			'The Segrè chart. Each square is a nuclide, placed by its neutron number N and proton number Z and coloured by the primary decay mode of its ground state.',
+		figureData: 'Data:',
+		figureAlt: 'Segrè chart of the nuclides, coloured by primary decay mode',
+		neutrons: 'Neutron number N',
+		protons: 'Proton number Z',
+		references: 'Data source'
+	},
+	chartTitle: 'Segrè chart',
 	searchPlaceholder: 'Search: Am-242m, 242mAm, americium 242, Z=95',
 	searchLabel: 'Search for a nuclide',
 	noMatches: 'No matching nuclide',
