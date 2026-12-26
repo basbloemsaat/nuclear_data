@@ -55,10 +55,13 @@
 	$effect(() => {
 		if (!sources || !elements) return;
 		const active = $state.snapshot(sources) as ActiveSources;
+		// A slow load must not overwrite the sources chosen after it.
+		let current = true;
 		loadDataset(active, available, elements).then(
-			(d) => (dataset = d),
-			(e) => (error = String(e))
+			(d) => current && (dataset = d),
+			(e) => current && (error = String(e))
 		);
+		return () => (current = false);
 	});
 
 	// Keep the URL in step with the view (ADR 0006). Viewport changes are debounced.

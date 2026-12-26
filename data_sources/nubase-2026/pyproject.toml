@@ -1,0 +1,17 @@
+[project]
+name = "nubase-2026"
+version = "0.1.0"
+description = "NUBASE2026 data source: parses nubase_1.mas26.txt into the shared schema"
+readme = "README.md"
+authors = [
+    { name = "Bas Bloemsaat", email = "bas@bloemsaat.org" }
+]
+requires-python = ">=3.13"
+dependencies = ["nubase-format", "nuclear-data-schema"]
+
+[project.scripts]
+nubase-2026 = "nubase_2026:main"
+
+[build-system]
+requires = ["uv_build>=0.9.28,<0.10.0"]
+build-backend = "uv_build"

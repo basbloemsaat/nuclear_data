@@ -105,7 +105,7 @@ export function formatSpinParity(sp: SpinParity): string {
 	while (i < options.length) {
 		const o = options[i];
 		if (!o.spin_tentative) {
-			groups.push(spin(o) + parity(o));
+			groups.push(spin(o) + parity(o) + (o.estimate ? '#' : ''));
 			i++;
 			continue;
 		}
@@ -118,7 +118,7 @@ export function formatSpinParity(sp: SpinParity): string {
 	}
 	let text = groups.join(',');
 	if (sp.measured) text += '*';
-	if (sp.estimate) text += '#';
+	if (sp.estimate && !options.some((o) => o.estimate)) text += '#'; // else marked per candidate: 1−#,2−#
 	return text;
 }
 
@@ -126,6 +126,7 @@ export function formatSpinParity(sp: SpinParity): string {
 
 /** Decay-mode code in physics notation: B-2n -> β⁻2n, B+A -> β⁺α, 24Ne+26Ne stays. */
 export function formatMode(code: string): string {
+	if (code === '2G') return '2γ'; // looks like a cluster code, but is two-photon emission
 	if (/^\d+[A-Z][a-z]?(\+\d+[A-Z][a-z]?)*$/.test(code)) return code.replace(/\d+/g, sup); // heavy cluster
 	return code
 		.replace(/B-/g, 'β⁻')

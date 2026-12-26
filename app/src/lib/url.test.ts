@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { hasViewState, parseViewState, presetsFor, serializeViewState } from './url';
+import { FAMILIES, type SourceInfo } from './data/types';
+import { availablePresets, hasViewState, parseViewState, presetsFor, serializeViewState } from './url';
 
 const presets = presetsFor(['nubase2020', 'nubase2016']);
 
@@ -22,6 +23,15 @@ describe('view state in the URL', () => {
 	it('falls back to defaults on bad input', () => {
 		const state = parseViewState(new URLSearchParams('c=bogus&s=242Am&v=1,2'), presets, presets[0]);
 		expect(state).toEqual({ sources: presets[0].sources, colouring: 'decay', selected: null, viewport: null });
+	});
+
+	it('defaults to NUBASE2026 but keeps the source a link names', () => {
+		const source = (id: string) => ({ id, families: [...FAMILIES] }) as unknown as SourceInfo;
+		const available = availablePresets([source('nubase2020'), source('nubase2026')]);
+		const open = (query: string) => parseViewState(new URLSearchParams(query), available, available[0]).sources;
+		expect(open('')).toEqual(available.find((p) => p.id === 'nubase2026')!.sources);
+		expect(open('src=nubase2020').decay).toBe('nubase2020');
+		expect(open('src=nubase2020&src.masses=nubase2026')).toMatchObject({ masses: 'nubase2026', decay: 'nubase2020' });
 	});
 
 	it('recognises links to the chart from when it was at the site root', () => {

@@ -1,7 +1,7 @@
 """NUBASE decay-mode column: `B-=97.08 7;EC+B+=2.92 7`, `B-n ?`, `IT=100[gs=0,m=100]`, `IS=99.9855 78`.
 
 `α ?` means the mode is energetically allowed but not observed; `α=?` means it is
-observed but its intensity is not known (NUBASE2020 paper, section 2.5).
+observed but its intensity is not known (NUBASE papers, section 2.5).
 """
 
 import re
@@ -14,12 +14,12 @@ from .notation import NUMBER, NotationError, ensdf_unc, render_unc_options
 
 # The closed set of non-cluster mode codes (ADR 0003). Codes documented in the
 # Explanation of Table I, plus the multiplicity variants and the few undocumented
-# codes the table actually uses (`B` in 126Pdp, `EC+B+` in 204Tl, `B+pA`, `d`).
+# codes the tables actually use (`B` in 126Pdp, `EC+B+` in 204Tl, `B+pA`, `d`).
 MODES = {
     "IT", "SF", "A", "p", "2p", "3p", "n", "2n", "3n", "d",
     "EC", "e+", "B+", "B-", "B", "EC+B+", "2B+", "2B-",
     "B-n", "B-2n", "B-3n", "B-4n", "B-p", "B-d", "B-t", "B-A", "B-SF",
-    "B+p", "B+2p", "B+3p", "B+A", "B+pA", "B+SF",
+    "B+p", "B+2p", "B+3p", "B+A", "B+pA", "B+3Ap", "B+SF", "2G",
 }  # fmt: skip
 ABUNDANCE = "IS"
 
@@ -28,7 +28,7 @@ _CLUSTER = r"\d+[A-Z][a-z]?(?:\+\d+[A-Z][a-z]?)*"
 _MODE = "|".join(re.escape(m) for m in sorted(MODES | {ABUNDANCE}, key=len, reverse=True))
 _ITEM = re.compile(
     rf"(?P<mode>{_MODE}|{_CLUSTER})"
-    r"(?:(?P<unobserved> \?)"
+    r"(?:(?P<unobserved> ?\?)"
     r"|(?P<rel>[=~<>])(?P<qspace> ?)(?P<unknown>\?)"
     rf"|(?P<rel2>[=~<>])(?P<value>{NUMBER})(?P<est>#)?"
     rf"(?: (?P<unc>{NUMBER})| \+(?P<up>\d+)-(?P<down>\d+))?"

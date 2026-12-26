@@ -7,7 +7,7 @@ authors = [
     { name = "Bas Bloemsaat", email = "bas@bloemsaat.org" }
 ]
 requires-python = ">=3.13"
-dependencies = ["nuclear-data-schema"]
+dependencies = ["nubase-format", "nuclear-data-schema"]
 
 [project.scripts]
 nubase-2020 = "nubase_2020:main"

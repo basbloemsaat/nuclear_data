@@ -2,7 +2,7 @@
 
 Parentheses mark tentative spin and/or parity; `*` directly measured; `#`
 systematic estimate; `am` same Jπ as the α-decay parent; `frg` fragmented state;
-`T=` isospin of an isobaric analogue state (NUBASE2020, Explanation of Table I).
+`1-#,2-#` marks each candidate separately; `T=` isospin of an isobaric analogue state (NUBASE papers, Explanation of Table I).
 """
 
 import re
@@ -120,7 +120,14 @@ def parse_spin_parity(text: str, isospin_elsewhere: str | None = None) -> SpinPa
     estimate = text.endswith("#")
     if measured or estimate:
         text = text[:-1]
-    options, is_range = _Parser(text).parse() if text else ([], False)
+    if estimate and "#" in text and "(" not in text:  # each candidate has its own mark: 1-#,2-#
+        parts = text.split(",")
+        if not all(p.endswith("#") for p in parts[:-1]):
+            raise NotationError(f"inconsistent estimate marks in spin/parity {raw!r}")
+        options, is_range = _Parser(",".join(p.removesuffix("#") for p in parts)).parse()
+        options = [o.model_copy(update={"estimate": True}) for o in options]
+    else:
+        options, is_range = _Parser(text).parse() if text else ([], False)
     return SpinParity(
         options=options,
         range=is_range,
@@ -160,7 +167,7 @@ def _render_core(sp: SpinParity) -> str:
     while i < len(opts):
         o = opts[i]
         if not o.spin_tentative:
-            groups.append(_spin(o) + _parity_suffix(o))
+            groups.append(_spin(o) + _parity_suffix(o) + ("#" if o.estimate else ""))
             i += 1
             continue
         outer = _outer(o)
@@ -178,7 +185,8 @@ def render_spin_parity(sp: SpinParity | None) -> str:
     if sp is None:
         return ""
     core = "am" if sp.same_as_alpha_parent else _render_core(sp)
-    core += "*" if sp.measured else "#" if sp.estimate else ""
+    marked = any(o.estimate for o in sp.options)
+    core += "*" if sp.measured else "#" if sp.estimate and not marked else ""
     parts = [core] if core else []
     if sp.fragmented:
         parts.append("frg")

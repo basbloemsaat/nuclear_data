@@ -29,9 +29,13 @@ export function presetsFor(sourceIds: string[]): Preset[] {
 	return sourceIds.map((id) => ({ id, sources: Object.fromEntries(FAMILIES.map((f) => [f, id])) as ActiveSources }));
 }
 
+/** Used when a link names no source. Links always store the source, so changing this keeps them working (ADR 0006). */
+export const DEFAULT_SOURCE = 'nubase2026';
+
 /** Presets for the sources that cover every family. The first one is the default. */
 export function availablePresets(available: SourceInfo[]): Preset[] {
-	return presetsFor(available.filter((s) => FAMILIES.every((f) => s.families.includes(f))).map((s) => s.id));
+	const ids = available.filter((s) => FAMILIES.every((f) => s.families.includes(f))).map((s) => s.id);
+	return presetsFor([...ids.filter((id) => id === DEFAULT_SOURCE), ...ids.filter((id) => id !== DEFAULT_SOURCE)]);
 }
 
 /**

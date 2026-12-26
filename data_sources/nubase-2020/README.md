@@ -1,6 +1,6 @@
 # NUBASE2020
 
-Parses `src/nubase_4.mas20.txt` into the shared schema (`packages/nuclear-data-schema`), one JSON file per quantity family in `dist/nubase2020/`:
+Parses `src/nubase_4.mas20.txt` into the shared schema (`packages/nuclear-data-schema`) with the shared NUBASE parser (`packages/nubase-format`), one JSON file per quantity family in `dist/nubase2020/`:
 
 ```sh
 uv run nubase-2020

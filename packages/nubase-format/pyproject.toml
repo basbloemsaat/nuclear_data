@@ -1,0 +1,14 @@
+[project]
+name = "nubase-format"
+version = "0.1.0"
+description = "Parser for the NUBASE ASCII format, shared by the NUBASE data source packages"
+readme = "README.md"
+authors = [
+    { name = "Bas Bloemsaat", email = "bas@bloemsaat.org" }
+]
+requires-python = ">=3.13"
+dependencies = ["nuclear-data-schema"]
+
+[build-system]
+requires = ["uv_build>=0.9.28,<0.10.0"]
+build-backend = "uv_build"

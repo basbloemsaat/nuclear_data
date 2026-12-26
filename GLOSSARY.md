@@ -15,7 +15,7 @@ Any state of a **nuclide** that an **evaluation** lists. Each has a **state kind
 _Avoid_: Level (alone; reserved for **level schemes**), entry, record
 
 **State kind**:
-One of ground state, **isomer**, **excited level**, resonance or isobaric analogue state (IAS). The parser derives it from the source's notation. In NUBASE2020, following the paper, `m` to `x` are the 1st to 6th isomers and `i`, `j` are IAS, so NUBASE produces no excited levels or resonances (its ASCII header suggests `p`, `q`, `r` may be levels, but the data can't tell them apart).
+One of ground state, **isomer**, **excited level**, resonance or isobaric analogue state (IAS). The parser derives it from the source's notation. In NUBASE2020 and NUBASE2026, following the papers, `m` to `x` are the 1st to 6th isomers and `i`, `j` are IAS, so NUBASE produces no excited levels or resonances (its ASCII header suggests `p`, `q`, `r` may be levels, but the data can't tell them apart).
 
 **Excited level**:
 A **nuclear state** that an **evaluation** lists as an excited level but not as an **isomer** (e.g. from ENSDF).
@@ -58,11 +58,11 @@ The general-purpose tool for Standard Model **processes** at tree level, separat
 ### Data and correctness
 
 **Data source**:
-A versioned, citable body of data that supplies values to the app. It has one of three kinds: **evaluation**, **model** or **compilation**. NUBASE2020 is one data source among many.
+A versioned, citable body of data that supplies values to the app. It has one of three kinds: **evaluation**, **model** or **compilation**. NUBASE2020 and NUBASE2026 are separate data sources.
 _Avoid_: Database, dataset, source (alone)
 
 **Evaluation**:
-A **data source** that is a published, peer-reviewed assessment of measured data (e.g. NUBASE2020, AME2020, ENSDF, PDG).
+A **data source** that is a published, peer-reviewed assessment of measured data (e.g. NUBASE2020, NUBASE2026, AME2020, ENSDF, PDG).
 
 **Model**:
 A **data source** whose values come from a theoretical calculation (e.g. FRDM, HFB mass tables).

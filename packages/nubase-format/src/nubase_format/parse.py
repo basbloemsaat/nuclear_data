@@ -1,4 +1,4 @@
-"""Parse one line of nubase_4.mas20.txt into source-neutral records, and render it back."""
+"""Parse one line of a NUBASE ASCII table into source-neutral records, and render it back."""
 
 import re
 from dataclasses import dataclass
@@ -21,9 +21,8 @@ from .decay import ParsedDecayModes, parse_decay_modes
 from .notation import NUMBER, NotationError, absolute_value, ensdf_unc, render_unc_options
 from .spin import parse_spin_parity
 
-SOURCE_ID = "nubase2020"
-
-# Column ranges (1-based, inclusive) from the header of nubase_4.mas20.txt.
+# Column ranges (1-based, inclusive) from the header of nubase_4.mas20.txt. NUBASE2026
+# keeps them but no longer gives a discovery year.
 COLUMNS = {
     "mass_number": (1, 3),
     "zzzi": (5, 8),
@@ -46,9 +45,9 @@ COLUMNS = {
     "decay_modes": (120, 209),
 }
 
-# ZZZi index digit -> state label (NUBASE2020 paper, section 2.2).
+# ZZZi index digit -> state label (NUBASE2020 and NUBASE2026 papers, section 2.2).
 LABELS = {"0": "", "1": "m", "2": "n", "3": "p", "4": "q", "5": "r", "6": "x", "8": "i", "9": "j"}
-# Following the paper, m…x are the 1st…6th isomers and i, j isobaric analogue states.
+# Following the papers, m…x are the 1st…6th isomers and i, j isobaric analogue states.
 KINDS = {"": "ground", **dict.fromkeys("mnpqrx", "isomer"), "i": "ias", "j": "ias"}
 EXISTENCE = {"EU": "uncertain", "RN": "disproved"}
 NON_EXIST = "non-exist"
@@ -101,8 +100,10 @@ def _half_life(c: dict[str, str]) -> tuple[HalfLife | None, str | None]:
         m = re.fullmatch(rf"(?P<rel>[<>~]?)(?P<value>{NUMBER})(?P<est>#?)", t)
         if not m or not unit:
             raise NotationError(f"bad half-life {raw!r}")
-        estimate = bool(m["est"])
-        if dt and dt.endswith("#") != estimate:
+        # `9 s 2#` (81Gem, NUBASE2026) marks only the uncertainty; the paper's comment
+        # calls the half-life estimated. The round-trip test still flags it.
+        estimate = bool(m["est"]) or dt.endswith("#")
+        if dt and not dt.endswith("#") and estimate:
             raise NotationError(f"inconsistent estimate marks in half-life {raw!r}")
         unc = ensdf_unc(m["value"], dt.rstrip("#")) if dt else None
         v = Value(
@@ -118,7 +119,7 @@ def _half_life(c: dict[str, str]) -> tuple[HalfLife | None, str | None]:
     return HalfLife(kind="value", value=value, limit=limit, raw=raw), isospin
 
 
-def parse_line(line: str) -> ParsedLine:
+def parse_line(line: str, source_id: str) -> ParsedLine:
     c = columns(line)
     a = int(c["mass_number"])
     zzzi = c["zzzi"]
@@ -162,7 +163,7 @@ def parse_line(line: str) -> ParsedLine:
         existence=EXISTENCE.get(c["excitation_origin"], "established"),
         discovery_year=int(c["discovery_year"]) if c["discovery_year"] else None,
         extra={
-            SOURCE_ID: {
+            source_id: {
                 "zzzi_index": int(index),
                 "excitation_origin": c["excitation_origin"] or None,
                 "isomer_ordering_uncertain": c["isomer_uncertain"] == "*",

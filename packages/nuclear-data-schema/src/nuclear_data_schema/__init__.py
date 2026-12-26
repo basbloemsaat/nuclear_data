@@ -130,6 +130,9 @@ class JPi(_Model):
     parity: Literal["+", "-"] | None = None
     parity_tentative: bool = False
     parity_estimate: bool = False
+    estimate: bool = Field(
+        False, description="Marked `#` on its own, as in `1-#,2-#`; the whole assignment is then an estimate"
+    )
 
 
 class SpinParity(_Model):

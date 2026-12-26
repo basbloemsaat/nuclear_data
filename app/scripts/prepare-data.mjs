@@ -1,6 +1,6 @@
 // Copies the Python pipeline's output into the app and generates TypeScript types
 // from the schema (ADR 0001, 0007). Run the pipeline first:
-//   uv run nuclear-data-schema && uv run nubase-2020
+//   uv run nuclear-data-schema && uv run nubase-2020 && uv run nubase-2026
 // Nothing here parses evaluator notation; it only moves files and lists sources.
 import { compile } from 'json-schema-to-typescript';
 import fs from 'node:fs';

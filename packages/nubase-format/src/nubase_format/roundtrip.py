@@ -8,24 +8,25 @@ notational choices carry no information and are not compared:
 - whether an uncertainty was written absolutely (`0.30`) or in units of the last
   digit (`30`): the rendering must equal one of the two.
 
-Every other mismatch must be listed in roundtrip_exceptions.toml with a reason.
+Every other mismatch must be listed in the edition's roundtrip_exceptions.toml with a reason.
 """
 
 import tomllib
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from nuclear_data_schema import DecayMode
 from nuclear_data_schema.elements import ELEMENTS
 
-from . import PACKAGE_DIR, data_lines
 from .decay import render_abundance_options, render_decay_mode_options
 from .notation import render_absolute_value
-from .parse import NON_EXIST, SOURCE_ID, columns, parse_line, render_half_life_options
+from .parse import NON_EXIST, columns, parse_line, render_half_life_options
 from .spin import render_spin_parity
 
-EXCEPTIONS_PATH = PACKAGE_DIR / "roundtrip_exceptions.toml"
+if TYPE_CHECKING:
+    from . import Edition
 
 
 @dataclass(frozen=True)
@@ -43,11 +44,11 @@ def _join(cols: tuple[str, ...]) -> str:
     return " ".join(x for x in cols if x)
 
 
-def _mismatches_in_line(line: str) -> Iterator[Mismatch]:
+def _mismatches_in_line(line: str, source_id: str) -> Iterator[Mismatch]:
     c = columns(line)
-    p = parse_line(line)
+    p = parse_line(line, source_id)
     ref = p.state.state
-    extra = p.state.extra[SOURCE_ID]
+    extra = p.state.extra[source_id]
     state_id = f"{ref.a}{ELEMENTS[ref.z].symbol}{ref.label}"
 
     def check(field: str, source: str, options: set[str] | str) -> Iterator[Mismatch]:
@@ -105,11 +106,11 @@ def _mismatches_in_line(line: str) -> Iterator[Mismatch]:
         yield from check("decay_modes_separator", sep.strip(), ";")
 
 
-def find_mismatches() -> list[Mismatch]:
-    return [m for _, line in data_lines() for m in _mismatches_in_line(line)]
+def find_mismatches(edition: "Edition") -> list[Mismatch]:
+    return [m for _, line in edition.data_lines() for m in _mismatches_in_line(line, edition.source.id)]
 
 
-def load_exceptions(path: Path = EXCEPTIONS_PATH) -> dict[tuple[str, str, str], str]:
+def load_exceptions(path: Path) -> dict[tuple[str, str, str], str]:
     """(state, field, source text) -> reason."""
     data = tomllib.loads(path.read_text())
     result = {}

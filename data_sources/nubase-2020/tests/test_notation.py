@@ -4,18 +4,17 @@ from pathlib import Path
 
 import pytest
 
-from nubase_2020 import InputMismatch, data_lines
-from nubase_2020.decay import parse_decay_modes
-from nubase_2020.notation import NotationError, ensdf_unc
-from nubase_2020.parse import parse_line
-from nubase_2020.spin import parse_spin_parity, render_spin_parity
+from nubase_2020 import EDITION
+from nubase_format import InputMismatch
+from nubase_format.decay import parse_decay_modes
+from nubase_format.notation import NotationError, ensdf_unc
+from nubase_format.parse import ParsedLine, parse_line
+from nubase_format.spin import parse_spin_parity, render_spin_parity
+from nubase_format.testing import line_of
 
 
-def _line(state: str) -> str:
-    for _, line in data_lines():
-        if line[11:17].replace(" ", "") == state:
-            return line
-    raise KeyError(state)
+def _parse(state: str) -> ParsedLine:
+    return parse_line(line_of(EDITION, state), EDITION.source.id)
 
 
 @pytest.mark.parametrize(
@@ -80,24 +79,24 @@ def test_spin_parity(text: str, check) -> None:
 
 
 def test_half_life_limits() -> None:
-    estimate_with_limit = parse_line(_line("90Pd")).decay.half_life
+    estimate_with_limit = _parse("90Pd").decay.half_life
     assert estimate_with_limit.value.value.estimate and estimate_with_limit.value.unit == "ms"
     assert estimate_with_limit.limit.value.relation == ">" and estimate_with_limit.limit.unit == "ns"
-    only_limit = parse_line(_line("18B")).decay.half_life
+    only_limit = _parse("18B").decay.half_life
     assert only_limit.value is None and only_limit.limit.value.value == "26"
-    stable = parse_line(_line("180Tam")).decay.half_life
+    stable = _parse("180Tam").decay.half_life
     assert stable.kind == "stbl" and stable.limit.unit == "Py"
 
 
 def test_state_kinds_follow_the_paper() -> None:
-    assert parse_line(_line("90Nbq")).state.kind == "isomer"
-    assert parse_line(_line("13Bep")).state.kind == "isomer"
-    assert parse_line(_line("11Bi")).state.kind == "ias"
-    assert parse_line(_line("11Bi")).spin_parity.spin_parity.isospin == "3/2"
+    assert _parse("90Nbq").state.kind == "isomer"
+    assert _parse("13Bep").state.kind == "isomer"
+    assert _parse("11Bi").state.kind == "ias"
+    assert _parse("11Bi").spin_parity.spin_parity.isospin == "3/2"
 
 
 def test_non_existent_isomer() -> None:
-    p = parse_line(_line("76Cum"))
+    p = _parse("76Cum")
     assert p.state.existence == "disproved"
     assert p.masses.mass_excess_kev is None and p.masses.excitation_energy_kev is None
 
@@ -106,4 +105,4 @@ def test_input_hash_is_checked(tmp_path: Path) -> None:
     fake = tmp_path / "nubase_4.mas20.txt"
     fake.write_text("001 0000   1n   8071.3181 0.0004\n")
     with pytest.raises(InputMismatch):
-        data_lines(fake)
+        EDITION.data_lines(fake)

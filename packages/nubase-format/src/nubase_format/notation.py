@@ -1,6 +1,6 @@
 """NUBASE number notation: values, ENSDF-style uncertainties and their rendering.
 
-Uncertainties follow ENSDF style (NUBASE2020 paper, Explanation of Table I):
+Uncertainties follow ENSDF style (NUBASE papers, Explanation of Table I):
 an uncertainty written without a decimal point is in units of the last digit
 of the value (`25.9 23` is 25.9 ± 2.3, `1.28e-7 25` is (1.28 ± 0.25)e-7).
 An uncertainty written with a decimal point is absolute (`83.4 13.2`).
@@ -12,7 +12,7 @@ from decimal import Decimal
 
 from nuclear_data_schema import Value
 
-NUMBER = r"\d+(?:\.\d+)?(?:e-?\d+)?"
+NUMBER = r"\d+(?:\.\d+)?(?:[eE]-?\d+)?"
 
 
 class NotationError(ValueError):
@@ -26,7 +26,7 @@ def _ulp(value: str) -> Decimal:
 
 def ensdf_unc(value: str, unc: str) -> str:
     """Absolute uncertainty as a decimal string."""
-    if "." in unc or "e" in unc:
+    if "." in unc or "e" in unc.lower():
         return unc
     if not unc.isdigit():
         raise NotationError(f"bad uncertainty {unc!r}")

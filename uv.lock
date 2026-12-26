@@ -6,6 +6,8 @@ requires-python = ">=3.13"
 members = [
     "candidate-data-sources",
     "nubase-2020",
+    "nubase-2026",
+    "nubase-format",
     "nuclear-data-schema",
     "nuclear-data-visualization",
 ]
@@ -47,6 +49,36 @@ name = "nubase-2020"
 version = "0.1.0"
 source = { editable = "data_sources/nubase-2020" }
 dependencies = [
+    { name = "nubase-format" },
+    { name = "nuclear-data-schema" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "nubase-format", editable = "packages/nubase-format" },
+    { name = "nuclear-data-schema", editable = "packages/nuclear-data-schema" },
+]
+
+[[package]]
+name = "nubase-2026"
+version = "0.1.0"
+source = { editable = "data_sources/nubase-2026" }
+dependencies = [
+    { name = "nubase-format" },
+    { name = "nuclear-data-schema" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "nubase-format", editable = "packages/nubase-format" },
+    { name = "nuclear-data-schema", editable = "packages/nuclear-data-schema" },
+]
+
+[[package]]
+name = "nubase-format"
+version = "0.1.0"
+source = { editable = "packages/nubase-format" }
+dependencies = [
     { name = "nuclear-data-schema" },
 ]
 
@@ -70,6 +102,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "nubase-2020" },
+    { name = "nubase-2026" },
     { name = "nuclear-data-schema" },
 ]
 
@@ -81,6 +114,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "nubase-2020", editable = "data_sources/nubase-2020" },
+    { name = "nubase-2026", editable = "data_sources/nubase-2026" },
     { name = "nuclear-data-schema", editable = "packages/nuclear-data-schema" },
 ]
 

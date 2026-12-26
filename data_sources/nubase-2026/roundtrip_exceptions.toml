@@ -1,0 +1,57 @@
+# Reviewed exceptions to the NUBASE2026 round-trip test (ADR 0003).
+# Each entry is a source field that does not re-render exactly, with the reason.
+# The test fails on any unlisted mismatch and on any entry that no longer matches one.
+
+[[exception]]
+state = "63Mn"
+field = "decay_modes"
+source = "B-n= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "81Gem"
+field = "half_life"
+source = "9 s 2#"
+reason = "Source marks only the uncertainty as an estimate, in the paper's table as well. The paper's comment says the half-life is estimated, so the value is marked as an estimate too."
+
+[[exception]]
+state = "86Nbn"
+field = "decay_modes"
+source = "B+= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "113Rum"
+field = "decay_modes"
+source = "B-= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "113Rum"
+field = "decay_modes"
+source = "IT= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "115Rum"
+field = "decay_modes"
+source = "IT= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "115Rum"
+field = "decay_modes"
+source = "B-= ?"
+reason = "Source writes '= ?' with a space; elsewhere it writes '=?' (observed, intensity unknown). Same meaning."
+
+[[exception]]
+state = "180Bi"
+field = "decay_modes"
+source = "p?"
+reason = "Source writes 'p?' without the space of 'p ?' (allowed, not observed). It has no '=', so it is not 'p=?'; the paper's table prints 'p?' as well."
+
+[[exception]]
+state = "181Bi"
+field = "decay_modes"
+source = "p?"
+reason = "Source writes 'p?' without the space of 'p ?' (allowed, not observed). It has no '=', so it is not 'p=?'; the paper's table prints 'p?' as well."

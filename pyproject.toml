@@ -5,7 +5,7 @@ description = "A project for visualizing nuclear data."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.13"
-dependencies = [ "nubase-2020", "nuclear-data-schema" ]
+dependencies = [ "nubase-2020", "nubase-2026", "nuclear-data-schema" ]
 authors = [ { name = "Bas Bloemsaat", email = "bas@bloemsaat.org" } ]
 classifiers = [
   "Programming Language :: Python :: 3 :: Only",
@@ -18,8 +18,11 @@ dev = [ "pytest>=8" ]
 
 [tool.uv]
 sources.nubase-2020 = { workspace = true }
+sources.nubase-2026 = { workspace = true }
+sources.nubase-format = { workspace = true }
 sources.nuclear-data-schema = { workspace = true }
 workspace.members = [ "data_sources/*", "packages/*" ]
 
 [tool.pytest.ini_options]
-testpaths = [ "data_sources/nubase-2020/tests" ]
+addopts = [ "--import-mode=importlib" ] # test files share names across packages
+testpaths = [ "data_sources/nubase-2020/tests", "data_sources/nubase-2026/tests" ]
