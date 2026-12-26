@@ -28,10 +28,7 @@ jobs:
         run: uv run --locked pytest
 
       - name: Build data (checks input SHA-256 first)
-        run: |
-          uv run --locked nuclear-data-schema
-          uv run --locked nubase-2020
-          uv run --locked nubase-2026
+        run: uv run --locked build-data
 
       - uses: actions/setup-node@v4
         with:

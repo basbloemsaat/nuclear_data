@@ -13,7 +13,7 @@ EDITION = Edition(
         citation=(
             "F.G. Kondev, M. Wang, W.J. Huang, S. Naimi and G. Audi, "
             '"The NUBASE2020 evaluation of nuclear physics properties", '
-            "Chinese Physics C 45, 030001 (2021)"
+            "Chinese Physics C 45, 030001 (2021), doi:10.1088/1674-1137/abddae"
         ),
         license="CC BY 3.0",
         license_url="https://creativecommons.org/licenses/by/3.0/",

@@ -2,12 +2,13 @@
 
 import re
 from dataclasses import dataclass
+from typing import get_args
 
 from nuclear_data_schema import (
     AbundanceRecord,
-    DecayMode,
     DecayRecord,
     HalfLife,
+    HalfLifeUnit,
     MassRecord,
     Quantity,
     SpinParityRecord,
@@ -51,11 +52,18 @@ LABELS = {"0": "", "1": "m", "2": "n", "3": "p", "4": "q", "5": "r", "6": "x", "
 KINDS = {"": "ground", **dict.fromkeys("mnpqrx", "isomer"), "i": "ias", "j": "ias"}
 EXISTENCE = {"EU": "uncertain", "RN": "disproved"}
 NON_EXIST = "non-exist"
-_UNITS = r"ys|zs|as|fs|ps|ns|us|ms|s|m|h|d|y|ky|My|Gy|Ty|Py|Ey|Zy|Yy"
+_UNITS = "|".join(get_args(HalfLifeUnit))
 _LIMIT = re.compile(rf"(?P<rel>[<>~])(?P<value>{NUMBER})(?P<unit>{_UNITS})")
 
 
+_COLUMN_POSITIONS = {i for a, b in COLUMNS.values() for i in range(a, b + 1)}
+
+
 def columns(line: str) -> dict[str, str]:
+    """The text of each column. Text anywhere else is an error, so nothing is dropped silently."""
+    for i, char in enumerate(line, 1):
+        if not char.isspace() and i not in _COLUMN_POSITIONS:
+            raise NotationError(f"unexpected {char!r} outside the known columns, at position {i}")
     return {k: line[a - 1 : b].strip() for k, (a, b) in COLUMNS.items()}
 
 

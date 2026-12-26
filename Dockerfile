@@ -8,9 +8,7 @@ COPY pyproject.toml uv.lock README.md ./
 COPY packages packages
 COPY data_sources data_sources
 RUN uv sync --locked --no-dev \
-	&& uv run --no-sync nuclear-data-schema \
-	&& uv run --no-sync nubase-2020 \
-	&& uv run --no-sync nubase-2026
+	&& uv run --no-sync build-data
 
 # 2. Site: prepare the data, generate types, build the static files.
 FROM node:24-bookworm-slim AS site

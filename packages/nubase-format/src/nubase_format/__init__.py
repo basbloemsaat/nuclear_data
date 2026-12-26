@@ -41,9 +41,9 @@ class Edition:
     def exceptions_path(self) -> Path:
         return self.package_dir / "roundtrip_exceptions.toml"
 
-    def data_lines(self, path: Path | None = None) -> list[tuple[int, str]]:
+    def data_lines(self) -> list[tuple[int, str]]:
         """(line number, text) for every data line, after checking the input's SHA-256."""
-        path = path or self.input_path
+        path = self.input_path
         content = path.read_bytes()
         digest = hashlib.sha256(content).hexdigest()
         if digest != self.source.input_sha256:

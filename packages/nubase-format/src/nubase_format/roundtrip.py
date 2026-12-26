@@ -3,14 +3,18 @@
 Each column is compared exactly after stripping surrounding whitespace. Two
 notational choices carry no information and are not compared:
 
-- whitespace inside the spin/parity column (`0+  frg T=1`, `3/2- frgT=3/2`), and
-  around the `;` between decay modes;
+- whitespace that only separates tokens: inside the spin/parity column (`0+  frg T=1`,
+  `3/2- frgT=3/2`), around the `;` between decay modes, inside `= ?` and between a
+  half-life limit and its unit (`>550 ns`). `p?` for `p ?` does count, because it
+  could also be a slip for `p=?`, which means something else;
 - whether an uncertainty was written absolutely (`0.30`) or in units of the last
   digit (`30`): the rendering must equal one of the two.
 
-Every other mismatch must be listed in the edition's roundtrip_exceptions.toml with a reason.
+Every other mismatch must be listed in the edition's roundtrip_exceptions.toml with its
+rendering and a reason, so an exception can't hide a later change in how it is parsed.
 """
 
+import re
 import tomllib
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -85,7 +89,7 @@ def _mismatches_in_line(line: str, source_id: str) -> Iterator[Mismatch]:
         half_life_options = {(t, u, f"T={sp.isospin}") for t, u, _ in half_life_options}
         sp = sp.model_copy(update={"isospin": None})
     source_t = (c["half_life"], c["half_life_unit"], c["half_life_unc"])
-    if source_t not in half_life_options:
+    if (*source_t[:2], source_t[2].replace(" ", "")) not in half_life_options:
         rendered = " | ".join(_join(o) for o in sorted(half_life_options))
         yield Mismatch(state_id, "half_life", _join(source_t), rendered)
 
@@ -99,7 +103,7 @@ def _mismatches_in_line(line: str, source_id: str) -> Iterator[Mismatch]:
         raw = item.raw if isinstance(item, DecayMode) else "IS" + item.raw
         rebuilt += raw + (parsed.separators[i] if i < len(parsed.separators) else "")
         options = render_decay_mode_options(item) if isinstance(item, DecayMode) else render_abundance_options(item)
-        yield from check("decay_modes", raw, options)
+        yield from check("decay_modes", re.sub(r"(?<=[=~<>]) (?=\?)", "", raw), options)
     if rebuilt != c["decay_modes"]:
         yield Mismatch(state_id, "decay_modes", c["decay_modes"], rebuilt)
     for sep in parsed.separators:
@@ -111,11 +115,11 @@ def find_mismatches(edition: "Edition") -> list[Mismatch]:
 
 
 def load_exceptions(path: Path) -> dict[tuple[str, str, str], str]:
-    """(state, field, source text) -> reason."""
+    """(state, field, source text) -> expected rendering."""
     data = tomllib.loads(path.read_text())
     result = {}
     for e in data.get("exception", []):
         if not e.get("reason", "").strip():
             raise ValueError(f"exception {e} has no reason")
-        result[(e["state"], e["field"], e["source"])] = e["reason"]
+        result[(e["state"], e["field"], e["source"])] = e["rendered"]
     return result

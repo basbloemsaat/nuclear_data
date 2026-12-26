@@ -11,8 +11,8 @@ Interactive, source-faithful visualizations of evaluated nuclear data, aimed at 
 ## Running it
 
 ```sh
-uv run pytest                                      # parser, round-trip and golden tests
-uv run nuclear-data-schema && uv run nubase-2020 && uv run nubase-2026   # build the data
+uv run pytest           # parser, round-trip and golden tests
+uv run build-data       # build the data
 cd app && npm install && npm run data && npm run dev
 ```
 

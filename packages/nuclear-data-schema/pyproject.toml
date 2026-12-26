@@ -10,6 +10,7 @@ requires-python = ">=3.13"
 dependencies = ["pydantic>=2.10"]
 
 [project.scripts]
+build-data = "nuclear_data_schema.build:main"
 nuclear-data-schema = "nuclear_data_schema.export:main"
 
 [build-system]

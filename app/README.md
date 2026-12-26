@@ -4,7 +4,7 @@ SvelteKit 3 static site (ADR 0004). It reads only the structured JSON that the P
 
 ```sh
 # from the repo root: build the data
-uv run nuclear-data-schema && uv run nubase-2020 && uv run nubase-2026
+uv run build-data
 
 # in app/
 npm install

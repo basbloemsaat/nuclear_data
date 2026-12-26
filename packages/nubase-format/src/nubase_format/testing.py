@@ -8,23 +8,35 @@ import pytest
 from nuclear_data_schema import FILE_MODELS
 
 from . import Edition
+from .parse import ParsedLine, parse_line
 from .roundtrip import find_mismatches, load_exceptions
 
+# A spread of states covering the notation that all editions share: neutron, stable with
+# abundance, isomers, IAS with isospin in the half-life column, non-exist, limits,
+# clusters, spin ranges.
+COMMON_GOLDEN_STATES = [
+    (0, 1, ""), (1, 1, ""), (5, 11, "i"), (16, 35, "i"), (29, 76, "m"), (41, 90, "q"),
+    (46, 90, ""), (59, 129, "m"), (73, 180, "m"), (81, 204, ""), (90, 232, ""),
+    (92, 234, ""), (95, 242, "m"), (99, 241, "p"), (82, 182, ""),
+]  # fmt: skip
 
-def line_of(edition: Edition, state: str) -> str:
-    """The source line of a state such as "242Amm"."""
+
+def parse_state(edition: Edition, state: str) -> ParsedLine:
+    """The parsed source line of a state such as "242Amm"."""
     for _, line in edition.data_lines():
         if line[11:17].replace(" ", "") == state:
-            return line
+            return parse_line(line, edition.source.id)
     raise KeyError(state)
 
 
 def check_every_record_round_trips(edition: Edition) -> None:
-    found = {m.key(): m for m in find_mismatches(edition)}
+    found = find_mismatches(edition)
     exceptions = load_exceptions(edition.exceptions_path)
-    unlisted = [f"{m.state} {m.field}: {m.source!r} rendered as {m.rendered!r}" for k, m in found.items() if k not in exceptions]
-    stale = [k for k in exceptions if k not in found]
-    assert not unlisted, "Mismatches not in roundtrip_exceptions.toml:\n" + "\n".join(unlisted)
+    unlisted = [m for m in found if m.key() not in exceptions]
+    changed = [m for m in found if m.key() in exceptions and m.rendered != exceptions[m.key()]]
+    stale = exceptions.keys() - {m.key() for m in found}
+    assert not unlisted, f"Mismatches not in roundtrip_exceptions.toml: {unlisted}"
+    assert not changed, f"Exceptions that now render differently: {changed}"
     assert not stale, f"Exceptions that no longer occur (remove them): {stale}"
 
 
