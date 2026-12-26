@@ -16,6 +16,14 @@ uv run nuclear-data-schema && uv run nubase-2020   # build the data
 cd app && npm install && npm run data && npm run dev
 ```
 
+Or, with only Docker installed, build everything and serve the finished site at <http://localhost:12345>:
+
+```sh
+docker compose up --build
+```
+
+Run it again after a change to rebuild. If port 12345 is taken, use `PORT=9000 docker compose up --build`.
+
 See [app/README.md](app/README.md) for the frontend. CI (`.github/workflows/deploy.yml`) runs all of this and deploys `main` to GitHub Pages.
 
 ## v1 scope

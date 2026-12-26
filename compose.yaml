@@ -1,0 +1,7 @@
+# Build and view the site locally:  docker compose up --build
+# Then open http://localhost:12345 (set PORT to use another port).
+services:
+  site:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-12345}:80"

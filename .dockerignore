@@ -1,0 +1,15 @@
+.git
+.github
+.vscode
+.idea
+docs
+**/.venv
+**/__pycache__
+**/*.pyc
+**/*.pdf
+**/node_modules
+**/dist
+app/static/data
+app/src/lib/generated
+app/build
+app/.svelte-kit
